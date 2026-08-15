@@ -9,23 +9,38 @@ NexusEnroll replaces LegacyEnroll, a monolithic enrolment system that has been i
 The project uses a 3-Tier Architecture:
 
 - Presentation Tier: a single page web application (HTML, CSS, JavaScript)
-- Business Logic Tier: a Python FastAPI backend, split internally into five modules
-- Data Tier: SQLite / in-memory storage, accessed only through the business tier
+- Business Logic Tier: a Python FastAPI backend split into modules
+- Data Tier: SQLite, accessed only through the business tier
 
-The five backend modules are:
+## Backend modules
 
-- User: accounts, authentication, roles, academic progress tracking
-- Course: catalogue, programs, prerequisites, capacity, reporting, course change requests
-- Enrolment: add/drop courses, validation rules, waitlist, transactions
-- Grading: grade submission and approval workflow, class rosters
-- Notification: automated alerts for waitlist updates, dropped courses, and system errors
+The backend has two layers of modules. Five domain modules own the core business logic, and three facade modules expose role-based interfaces on top of them.
+
+### Domain modules
+
+- user: accounts, authentication, and roles for students, faculty, and admins. Academic progress tracking.
+- course: course catalogue, ClassListings (scheduled class instances students attend), degree programs, prerequisites, capacity management, reporting, and course change requests.
+- enrolment: adding and dropping ClassListings, validation rules (prerequisites, capacity, time conflicts), waitlist management, and all-or-nothing transactions.
+- grading: grade submission and approval workflow per ClassListing, class rosters.
+- notification: automated alerts for waitlist updates, dropped courses, and system errors.
+
+### Facade modules
+
+- student: browse courses and ClassListings, add/drop, view schedule, check academic progress.
+- faculty: view class rosters, submit grades, request course changes.
+- admin: manage courses, ClassListings, programs, and accounts. Override enrolment rules. Generate reports.
+
+## Key concepts
+
+A **Course** is the academic subject (e.g. CS301 Software Architecture). A **ClassListing** is the specific scheduled instance of that course that students attend (e.g. CS301, Semester 1 2026, Monday/Wednesday 9am, Room 301, Prof. Silva, 30 seats). Students enrol into a ClassListing, not just a Course.
 
 ## Design patterns used
 
-- Observer: used in the Notification module to alert students and advisors when enrolment events occur, without coupling notification logic to the core enrolment code
-- State: used to manage the grade approval lifecycle (Pending to Submitted) and course change request approval
-- Strategy: used to encapsulate individual enrolment validation rules (prerequisites, capacity, time conflicts), so new rules can be added without changing existing logic
-- Factory Method: used to create user accounts of different types (student, faculty, admin) and report objects
+- Observer: notification module subscribes to enrolment and grade events via an event bus, sending alerts without being coupled to enrolment or grading logic.
+- State: grade approval lifecycle (Pending to Submitted) and course change request approval (Pending to Approved).
+- Strategy: enrolment validation rules (prerequisites, capacity, time conflicts) as swappable strategy classes. Admin force-add bypasses the strategy chain entirely.
+- Factory Method: creates the correct user subtype (Student, Faculty, Admin) from account data.
+- Facade: student, faculty, and admin modules present simplified role-based interfaces over the five domain modules.
 
 ## Getting started
 
@@ -39,7 +54,7 @@ The five backend modules are:
 Clone the repository:
 
 ```
-git clone https://github.com/<org-or-username>/nexusenroll.git
+git clone https://github.com/<your-username>/nexusenroll.git
 cd nexusenroll
 ```
 
@@ -50,7 +65,11 @@ python -m venv venv
 source venv/bin/activate
 ```
 
-On Windows, use `venv\Scripts\activate` instead.
+On Windows use:
+
+```
+venv\Scripts\activate
+```
 
 Install dependencies:
 
@@ -64,26 +83,26 @@ pip install -r backend/requirements.txt
 uvicorn backend.main:app --reload
 ```
 
-The API will be available at `http://localhost:8000`. Interactive API docs are available at `http://localhost:8000/docs`.
+API available at http://localhost:8000. Interactive API docs at http://localhost:8000/docs.
 
 ### Running the frontend
 
-Open `frontend/index.html` in a browser, or serve the folder with a simple local server:
+Open frontend/index.html directly in a browser, or serve it with a local server:
 
 ```
 cd frontend
 python -m http.server 5500
 ```
 
-Then visit `http://localhost:5500`.
+Then visit http://localhost:5500.
 
 ### Running the test scenarios
-
-A scripted demo that walks through the main student, faculty, and admin use cases is included:
 
 ```
 python scripts/demo_scenarios.py
 ```
+
+Walks through all student, faculty, and admin user stories end to end.
 
 ## Project structure
 
@@ -91,14 +110,20 @@ python scripts/demo_scenarios.py
 nexusenroll/
     backend/
         main.py
-        requirements.txt
         shared/
+            entities.py
+            events.py
+            database.py
+            exceptions.py
         modules/
             user/
             course/
             enrolment/
             grading/
             notification/
+            student/
+            faculty/
+            admin/
     frontend/
         index.html
         css/
@@ -118,11 +143,11 @@ Built by a team of five for SCS 2303, Software Architecture, UCSC.
 
 | Module | Owner |
 |---|---|
-| User | TBD |
-| Course | TBD |
-| Enrolment | TBD |
-| Grading and Notification | TBD |
-| Frontend | TBD |
+| user | TBD |
+| course | TBD |
+| enrolment | TBD |
+| grading and notification | TBD |
+| frontend and facade modules | TBD |
 
 ## License
 
