@@ -60,9 +60,9 @@ class TestPrerequisiteCheck:
 
     def test_passes_when_no_prerequisites(self):
         from modules.enrolment.strategies import PrerequisiteCheck
-        with patch("modules.course.logic.get_class_listing", return_value=make_class_listing()), \
-             patch("modules.course.logic.get_course", return_value=make_course(prerequisite_ids=[])), \
-             patch("modules.user.logic.get_student", return_value=make_student()):
+        with patch("modules.course.logic.get_class_listing", return_value=make_class_listing(), create=True), \
+             patch("modules.course.logic.get_course", return_value=make_course(prerequisite_ids=[]), create=True), \
+             patch("modules.user.logic.get_student", return_value=make_student(), create=True):
             passed, reason = PrerequisiteCheck().validate(1, 1)
             assert passed is True
 
