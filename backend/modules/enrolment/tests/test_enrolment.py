@@ -5,6 +5,7 @@ Unit tests for the enrolment module.
 Strategy tests stub cross-module calls.
 Logic tests mock the database connection so they do not affect the real database.
 Cross-module dependencies are stubbed.
+
 Run with:
     pytest backend/modules/enrolment/tests/test_enrolment.py -v
 """
@@ -70,9 +71,9 @@ class TestPrerequisiteCheck:
         from modules.enrolment.strategies import PrerequisiteCheck
         student = make_student(completed_courses=[{"course_id": 2, "grade": "A"}])
         course = make_course(prerequisite_ids=[2])
-        with patch("modules.course.logic.get_class_listing", return_value=make_class_listing()), \
-             patch("modules.course.logic.get_course", return_value=course), \
-             patch("modules.user.logic.get_student", return_value=student):
+        with patch("modules.course.logic.get_class_listing", return_value=make_class_listing(), create=True), \
+             patch("modules.course.logic.get_course", return_value=course, create=True), \
+             patch("modules.user.logic.get_student", return_value=student, create=True):
             passed, reason = PrerequisiteCheck().validate(1, 1)
             assert passed is True
 
@@ -80,9 +81,9 @@ class TestPrerequisiteCheck:
         from modules.enrolment.strategies import PrerequisiteCheck
         student = make_student(completed_courses=[])
         course = make_course(prerequisite_ids=[99])
-        with patch("modules.course.logic.get_class_listing", return_value=make_class_listing()), \
-             patch("modules.course.logic.get_course", return_value=course), \
-             patch("modules.user.logic.get_student", return_value=student):
+        with patch("modules.course.logic.get_class_listing", return_value=make_class_listing(), create=True), \
+             patch("modules.course.logic.get_course", return_value=course, create=True), \
+             patch("modules.user.logic.get_student", return_value=student, create=True):
             passed, reason = PrerequisiteCheck().validate(1, 1)
             assert passed is False
             assert reason == "missing_prerequisites"
@@ -102,7 +103,7 @@ class TestTimeConflictCheck:
     def test_passes_when_no_existing_enrolments(self):
         from modules.enrolment.strategies import TimeConflictCheck
         with patch("modules.enrolment.repository.get_enrolments_for_student", return_value=[]), \
-             patch("modules.course.logic.get_class_listing", return_value=make_class_listing()):
+             patch("modules.course.logic.get_class_listing", return_value=make_class_listing(), create=True):
             passed, reason = TimeConflictCheck().validate(1, 1)
             assert passed is True
 
@@ -120,7 +121,7 @@ class TestTimeConflictCheck:
 
         with patch("modules.enrolment.repository.get_enrolments_for_student",
                    return_value=[existing_enrolment]), \
-             patch("modules.course.logic.get_class_listing", side_effect=mock_get_class_listing):
+             patch("modules.course.logic.get_class_listing", side_effect=mock_get_class_listing, create=True):
             passed, reason = TimeConflictCheck().validate(1, 1)
             assert passed is False
             assert reason == "time_conflict"
@@ -139,7 +140,7 @@ class TestTimeConflictCheck:
 
         with patch("modules.enrolment.repository.get_enrolments_for_student",
                    return_value=[existing_enrolment]), \
-             patch("modules.course.logic.get_class_listing", side_effect=mock_get_class_listing):
+             patch("modules.course.logic.get_class_listing", side_effect=mock_get_class_listing, create=True):
             passed, reason = TimeConflictCheck().validate(1, 1)
             assert passed is True
 
@@ -161,10 +162,9 @@ class TestEnrolLogic:
              patch("modules.enrolment.strategies.PrerequisiteCheck.validate", return_value=(True, "")), \
              patch("modules.enrolment.strategies.TimeConflictCheck.validate", return_value=(True, "")), \
              patch("modules.enrolment.strategies.CapacityCheck.validate", return_value=(True, "")), \
-             patch("modules.course.logic.get_class_listing", return_value=mock_listing), \
+             patch("modules.course.logic.get_class_listing", return_value=mock_listing, create=True), \
              patch("modules.enrolment.repository.get_enrolment", return_value=mock_enrolment), \
              patch("shared.events.publish"):
-            from shared.database import get_db
             with patch("modules.enrolment.logic.get_db") as mock_db:
                 mock_conn = MagicMock()
                 mock_conn.__enter__ = MagicMock(return_value=mock_conn)
@@ -201,7 +201,7 @@ class TestEnrolLogic:
              patch("modules.enrolment.strategies.PrerequisiteCheck.validate", return_value=(True, "")), \
              patch("modules.enrolment.strategies.TimeConflictCheck.validate", return_value=(True, "")), \
              patch("modules.enrolment.strategies.CapacityCheck.validate", return_value=(True, "")), \
-             patch("modules.course.logic.get_class_listing", return_value=mock_listing), \
+             patch("modules.course.logic.get_class_listing", return_value=mock_listing, create=True), \
              patch("modules.enrolment.repository.get_max_waitlist_position", return_value=0), \
              patch("modules.enrolment.repository.create_enrolment", return_value=mock_enrolment), \
              patch("shared.events.publish"):
@@ -231,7 +231,6 @@ class TestEnrolLogic:
         }
         with patch("modules.enrolment.repository.get_enrolment", return_value=mock_enrolment), \
              patch("modules.enrolment.repository.increment_enrolled_count"):
-            from modules.enrolment.logic import get_db
             with patch("modules.enrolment.logic.get_db") as mock_db:
                 mock_conn = MagicMock()
                 mock_conn.__enter__ = MagicMock(return_value=mock_conn)
