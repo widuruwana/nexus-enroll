@@ -10,11 +10,8 @@ No business logic here.
 from fastapi import APIRouter, Header
 from typing import Optional
 
-from shared.exceptions import ValidationError, ConflictError, NotFoundError, ForbiddenError
-from modules.enrolment.models import (
-    EnrolRequest, OverrideRequest,
-    EnrolResponse, DropResponse, ScheduleResponse, ScheduleItem
-)
+from shared.exceptions import ValidationError, ConflictError, NotFoundError
+from modules.enrolment.models import EnrolRequest, OverrideRequest
 from modules.enrolment import logic
 from fastapi.responses import JSONResponse
 
