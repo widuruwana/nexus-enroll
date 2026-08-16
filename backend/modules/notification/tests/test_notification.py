@@ -45,10 +45,10 @@ class TestHandleEnrolmentDropped:
         with patch("modules.notification.observers._create_notification") as mock_create, \
              patch("modules.notification.observers._get_student_basic",
                    return_value={"program_id": 3}), \
-             patch("modules.course.logic.get_program_required_course_ids",
-                   return_value=[2, 4, 6], create=True), \
-             patch("modules.user.logic.get_student_advisor",
-                   return_value=50, create=True):
+             patch("modules.notification.observers.get_program_required_course_ids",
+                   return_value=[2, 4, 6]), \
+             patch("modules.notification.observers.get_student_advisor",
+                   return_value=50):
             handle_enrolment_dropped(payload)
             mock_create.assert_called_once_with(
                 50,
@@ -68,8 +68,8 @@ class TestHandleEnrolmentDropped:
         with patch("modules.notification.observers._create_notification") as mock_create, \
              patch("modules.notification.observers._get_student_basic",
                    return_value={"program_id": 3}), \
-             patch("modules.course.logic.get_program_required_course_ids",
-                   return_value=[2, 4, 6], create=True):
+             patch("modules.notification.observers.get_program_required_course_ids",
+                   return_value=[2, 4, 6]):
             handle_enrolment_dropped(payload)
             mock_create.assert_not_called()
 
