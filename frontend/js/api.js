@@ -2,7 +2,7 @@ const BASE = "http://localhost:8000";
 
 
 async function login(email) {
-    const res = await fetch(`${BASE}/auth/login`, {
+    const res = await fetch(`${BASE}/users/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email })

@@ -4,26 +4,26 @@ from . import facade
 router = APIRouter()
 
 
-@router.get("/faculty/roster/{class_listing_id}")
+@router.get("/roster/{class_listing_id}")
 def get_roster(class_listing_id: int):
     return facade.get_roster(class_listing_id)
 
 
-@router.post("/faculty/grades")
+@router.post("/grades")
 def submit_grade(data: dict):
     return facade.submit_grade(data["studentId"], data["classListingId"], data["grade"])
 
 
-@router.post("/faculty/grades/batch")
+@router.post("/grades/batch")
 def submit_batch_grade(data: dict):
     return facade.submit_batch_grades(data["classListingId"], data["grades"])
 
 
-@router.post("/faculty/change-requests")
+@router.post("/change-requests")
 def submit_change_request(data: dict):
     return facade.submit_change_request(data["courseId"], data["changes"])
 
 
-@router.get("/faculty/notifications")
+@router.get("/notifications")
 def get_notifications(x_user_id: int = Header(...)):
     return facade.get_notifications(x_user_id)
