@@ -56,8 +56,17 @@ def enrol_override(
     """
     if x_user_role != "admin":
         return JSONResponse(status_code=403, content={"error": "Only admins can override enrolment rules."})
+
     try:
-        result = logic.enrol_override(body.student_id, body.class_listing_id, body.admin_id)
+        admin_id = int(x_user_id) if x_user_id is not None else None
+    except ValueError:
+        admin_id = None
+
+    if admin_id is None:
+        return JSONResponse(status_code=401, content={"error": "Missing or invalid X-User-Id header."})
+
+    try:
+        result = logic.enrol_override(body.student_id, body.class_listing_id, admin_id)
         return JSONResponse(status_code=201, content=result)
     except NotFoundError as e:
         return JSONResponse(status_code=404, content={"error": str(e)})
