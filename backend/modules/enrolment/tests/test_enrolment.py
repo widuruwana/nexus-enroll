@@ -2,9 +2,9 @@
 backend/modules/enrolment/tests/test_enrolment.py
 
 Unit tests for the enrolment module.
-Tests run against an in-memory SQLite database so they do not affect
-the real database. Cross-module dependencies are stubbed.
-
+Strategy tests stub cross-module calls.
+Logic tests mock the database connection so they do not affect the real database.
+Cross-module dependencies are stubbed.
 Run with:
     pytest backend/modules/enrolment/tests/test_enrolment.py -v
 """
