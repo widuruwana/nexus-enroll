@@ -10,22 +10,12 @@ from fastapi import APIRouter, Header
 from typing import Optional
 
 from modules.user import logic
-from modules.user.models import (
-    UserCreate,
-    UserUpdate,
-    UserResponse,
-    LoginRequest,
-    ProgressResponse
-)
-from shared.exceptions import (
-    NotFoundError,
-    ConflictError,
-    ValidationError,
-    ForbiddenError
-)
+from modules.user.models import UserCreate, UserUpdate, LoginRequest
+from shared.exceptions import NotFoundError, ConflictError, ValidationError
 from fastapi.responses import JSONResponse
 
 router = APIRouter()
+
 
 @router.post("/users", status_code=201)
 def create_user(body: UserCreate):
@@ -40,6 +30,7 @@ def create_user(body: UserCreate):
         return JSONResponse(status_code=409, content={"error": e.message})
     except ValidationError as e:
         return JSONResponse(status_code=400, content={"error": e.message})
+
 
 @router.get("/users/{user_id}")
 def get_user(user_id: int):
@@ -69,6 +60,7 @@ def update_user(user_id: int, body: UserUpdate,
     except ConflictError as e:
         return JSONResponse(status_code=409, content={"error": e.message})
 
+
 @router.delete("/users/{user_id}")
 def deactivate_user(user_id: int,
                     x_user_role: Optional[str] = Header(None)):
@@ -94,8 +86,10 @@ def login(body: LoginRequest):
     try:
         return logic.login(body.email)
     except NotFoundError:
-        return JSONResponse(status_code=404,
-                           content={"error": "No account found with that email."})
+        return JSONResponse(
+            status_code=404,
+            content={"error": f"No account found with email {body.email}."}
+        )
 
 
 @router.get("/users/{user_id}/progress")
@@ -113,3 +107,4 @@ def get_progress(user_id: int,
         return JSONResponse(status_code=404, content={"error": "User not found."})
     except ValidationError as e:
         return JSONResponse(status_code=400, content={"error": e.message})
+        
