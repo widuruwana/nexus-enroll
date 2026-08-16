@@ -9,7 +9,7 @@ Tables used: users, students, faculty, programs, courses (read-only, for progres
 import json
 import sqlite3
 from shared.database import get_db
-from shared.exceptions import NotFoundError, ConflictError
+from shared.exceptions import NotFoundError, ConflictError, ValidationError
 
 
 def insert_user(data: dict) -> dict:
@@ -37,8 +37,17 @@ def insert_user(data: dict) -> dict:
                     (user_id, data.get("department", ""))
                 )
 
-    except sqlite3.IntegrityError:
-        raise ConflictError("Email already in use.")
+    except sqlite3.IntegrityError as e:
+        # Distinguish a duplicate email (UNIQUE constraint) from an invalid
+        # program_id/advisor_id reference (FOREIGN KEY constraint).
+        # Previously this blindly raised ConflictError for any IntegrityError,
+        # which mislabeled foreign key violations as email conflicts.
+        if "UNIQUE constraint failed" in str(e):
+            raise ConflictError("Email already in use.")
+        raise ValidationError(
+            "invalid_reference",
+            f"program_id or advisor_id refers to a record that does not exist: {e}"
+        )
 
     return fetch_user(user_id)
 
@@ -111,21 +120,27 @@ def update_user(user_id: int, data: dict) -> dict:
             raise ConflictError("Email already in use.")
 
     if data.get("program_id") is not None:
-        with get_db() as conn:
-            conn.execute(
-                "UPDATE students SET program_id = ? WHERE user_id = ?",
-                (data["program_id"], user_id)
-            )
+        try:
+            with get_db() as conn:
+                conn.execute(
+                    "UPDATE students SET program_id = ? WHERE user_id = ?",
+                    (data["program_id"], user_id)
+                )
+        except sqlite3.IntegrityError:
+            raise ValidationError("invalid_reference", "program_id does not refer to an existing program.")
 
     # advisor_id was previously accepted by the UserUpdate model but
     # silently dropped here — the update would return 200 with nothing
     # actually changed. Fixed to match the model's contract.
     if data.get("advisor_id") is not None:
-        with get_db() as conn:
-            conn.execute(
-                "UPDATE students SET advisor_id = ? WHERE user_id = ?",
-                (data["advisor_id"], user_id)
-            )
+        try:
+            with get_db() as conn:
+                conn.execute(
+                    "UPDATE students SET advisor_id = ? WHERE user_id = ?",
+                    (data["advisor_id"], user_id)
+                )
+        except sqlite3.IntegrityError:
+            raise ValidationError("invalid_reference", "advisor_id does not refer to an existing user.")
 
     return fetch_user(user_id)
 
@@ -192,4 +207,3 @@ def fetch_courses_by_ids(course_ids: list) -> dict:
         ).fetchall()
 
     return {row["id"]: dict(row) for row in rows}
-    

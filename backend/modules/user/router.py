@@ -59,6 +59,8 @@ def update_user(user_id: int, body: UserUpdate,
         return JSONResponse(status_code=404, content={"error": "User not found."})
     except ConflictError as e:
         return JSONResponse(status_code=409, content={"error": e.message})
+    except ValidationError as e:
+        return JSONResponse(status_code=400, content={"error": e.message, "reason": e.reason})
 
 
 @router.delete("/users/{user_id}")
@@ -107,4 +109,4 @@ def get_progress(user_id: int,
         return JSONResponse(status_code=404, content={"error": "User not found."})
     except ValidationError as e:
         return JSONResponse(status_code=400, content={"error": e.message})
-        
+    

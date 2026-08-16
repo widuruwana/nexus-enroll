@@ -149,7 +149,17 @@ def test_update_user_changes_advisor_id():
     Regression test: advisor_id was previously accepted by UserUpdate but
     silently dropped in repository.update_user(). This confirms the fix —
     updating advisor_id actually persists.
+
+    advisor_id has a real foreign key constraint (students.advisor_id
+    references users.id), so this test creates a real faculty account
+    to use as the advisor rather than an arbitrary number.
     """
+    advisor = logic.create_user({
+        "name": "Prof Silva",
+        "email": "silva_advisor@test.com",
+        "role": "faculty"
+    })
+
     student = logic.create_user({
         "name": "Alice",
         "email": "alice@test.com",
@@ -158,10 +168,10 @@ def test_update_user_changes_advisor_id():
         "advisor_id": None
     })
 
-    logic.update_user(student["id"], {"advisor_id": 42})
+    logic.update_user(student["id"], {"advisor_id": advisor["id"]})
     result = logic.get_user(student["id"])
 
-    assert result["advisor_id"] == 42
+    assert result["advisor_id"] == advisor["id"]
 
 
 def test_mark_course_completed_appends():
@@ -291,12 +301,42 @@ def test_get_progress_no_program_raises():
     assert exc_info.value.reason == "no_program"
 
 
+def test_create_student_with_nonexistent_program_raises_validation_error():
+    """
+    program_id has a real foreign key constraint (students.program_id
+    references programs.id). Creating a student with a program_id that
+    doesn't exist is now correctly rejected at creation time with a
+    ValidationError, rather than silently succeeding and failing later.
+    """
+    with pytest.raises(ValidationError) as exc_info:
+        logic.create_user({
+            "name": "Carol", "email": "carol@test.com",
+            "role": "student", "program_id": 999
+        })
+    assert exc_info.value.reason == "invalid_reference"
+
+
 def test_get_progress_nonexistent_program_raises_not_found():
-    """A student pointing at a program_id that doesn't exist raises NotFoundError."""
+    """
+    Tests get_progress()'s own NotFoundError guard for a program_id that
+    doesn't exist. Since program_id is now foreign-key enforced at creation,
+    this scenario is simulated by creating the student without a program
+    and then directly setting an orphaned program_id in the database —
+    representing data drift rather than a normal creation path.
+    """
     user = logic.create_user({
         "name": "Carol", "email": "carol@test.com",
-        "role": "student", "program_id": 999
+        "role": "student", "program_id": None
     })
+
+    with get_db() as conn:
+        conn.execute("PRAGMA foreign_keys = OFF")
+        conn.execute(
+            "UPDATE students SET program_id = 999 WHERE user_id = ?",
+            (user["id"],)
+        )
+        conn.commit()
+        conn.execute("PRAGMA foreign_keys = ON")
 
     with pytest.raises(NotFoundError):
         logic.get_progress(user["id"])
@@ -310,4 +350,3 @@ def test_get_progress_non_student_raises_not_found():
 
     with pytest.raises(NotFoundError):
         logic.get_progress(faculty["id"])
-        
