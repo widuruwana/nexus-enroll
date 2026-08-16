@@ -145,7 +145,7 @@ Built by a team of five for SCS 2303, Software Architecture, UCSC.
 |---|---|
 | user | Dilshan |
 | course | Vihanga |
-| enrolment | Widuruwana |
+| enrolment | Kavindu |
 | grading and notification | Minadee |
 | frontend and facade modules | Udantha |
 
