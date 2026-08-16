@@ -12,8 +12,6 @@ The admin override endpoint skips all strategies entirely.
 """
 
 from abc import ABC, abstractmethod
-from shared.entities import ClassListing, Course, Student
-
 
 class ValidationStrategy(ABC):
     """
