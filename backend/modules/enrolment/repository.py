@@ -34,10 +34,10 @@ def create_enrolment(
         return get_enrolment(cursor.lastrowid)
 
 
-def get_enrolment(enrolment_id: int) -> dict:
+def get_enrolment(enrolment_id: int) -> dict | None:
     """
     Fetches a single enrolment by ID.
-    Raises KeyError if not found — caller should handle this.
+    Returns None if not found.
     """
     with get_db() as conn:
         row = conn.execute(
