@@ -122,28 +122,28 @@ def drop(enrolment_id: int) -> dict:
             (enrolment_id,)
         )
 
-        # 2. Decrement capacity
-        repository.decrement_enrolled_count(class_listing_id, conn)
+        # 2. Decrement capacity / promote waitlist only if we freed a seat
+        if enrolment["status"] == "enrolled":
+            repository.decrement_enrolled_count(class_listing_id, conn)
 
-        # 3. Promote next waitlisted student if one exists
-        next_waitlisted = conn.execute(
-            """
-            SELECT * FROM enrolments
-            WHERE class_listing_id = ? AND status = 'waitlisted'
-            ORDER BY waitlist_position ASC
-            LIMIT 1
-            """,
-            (class_listing_id,)
-        ).fetchone()
+            # 3. Promote next waitlisted student if one exists
+            next_waitlisted = conn.execute(
+                """
+                SELECT * FROM enrolments
+                WHERE class_listing_id = ? AND status = 'waitlisted'
+                ORDER BY waitlist_position ASC
+                LIMIT 1
+                """,
+                (class_listing_id,)
+            ).fetchone()
 
-        if next_waitlisted:
-            promoted_student_id = next_waitlisted["student_id"]
-            conn.execute(
-                "UPDATE enrolments SET status = 'enrolled', waitlist_position = NULL WHERE id = ?",
-                (next_waitlisted["id"],)
-            )
-            repository.increment_enrolled_count(class_listing_id, conn)
-
+            if next_waitlisted:
+                promoted_student_id = next_waitlisted["student_id"]
+                conn.execute(
+                    "UPDATE enrolments SET status = 'enrolled', waitlist_position = NULL WHERE id = ?",
+                    (next_waitlisted["id"],)
+                )
+                repository.increment_enrolled_count(class_listing_id, conn)
         conn.commit()
 
     publish("enrolment.dropped", {
