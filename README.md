@@ -143,11 +143,11 @@ Built by a team of five for SCS 2303, Software Architecture, UCSC.
 
 | Module | Owner |
 |---|---|
-| user | TBD |
-| course | TBD |
-| enrolment | TBD |
-| grading and notification | TBD |
-| frontend and facade modules | TBD |
+| user | Dilshan |
+| course | Vihanga |
+| enrolment | Widuruwana |
+| grading and notification | Minadee |
+| frontend and facade modules | Udantha |
 
 ## License
 
