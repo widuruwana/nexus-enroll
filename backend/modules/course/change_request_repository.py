@@ -1,25 +1,41 @@
+"""
+course/change_request_repository.py
+
+Database access for the course_change_requests table.
+"""
+
+from datetime import datetime
 from shared.database import get_db
 
-def insert_change_request(data: dict) -> dict:
-    db = get_db()
-    cursor = db.cursor()
-    cursor.execute(
-        "INSERT INTO course_change_requests (faculty_id, class_listing_id, change_type, details, status) VALUES (?, ?, ?, ?, 'Pending')",
-        (data["faculty_id"], data["class_listing_id"], data["change_type"], data["details"])
-    )
-    req_id = cursor.lastrowid
-    db.commit()
-    return fetch_change_request(req_id)
 
-def fetch_change_request(request_id: int) -> dict:
-    db = get_db()
-    cursor = db.cursor()
-    cursor.execute("SELECT * FROM course_change_requests WHERE id = ?", (request_id,))
-    row = cursor.fetchone()
+def insert_change_request(data: dict) -> dict:
+    created_at = datetime.now().isoformat()
+
+    with get_db() as conn:
+        cursor = conn.execute(
+            """INSERT INTO course_change_requests
+               (faculty_id, class_listing_id, change_type, details, status, created_at)
+               VALUES (?, ?, ?, ?, 'Pending', ?)""",
+            (data["faculty_id"], data["class_listing_id"],
+             data["change_type"], data["details"], created_at)
+        )
+        request_id = cursor.lastrowid
+
+    return fetch_change_request(request_id)
+
+
+def fetch_change_request(request_id: int) -> dict | None:
+    with get_db() as conn:
+        row = conn.execute(
+            "SELECT * FROM course_change_requests WHERE id = ?", (request_id,)
+        ).fetchone()
     return dict(row) if row else None
 
+
 def update_change_request_status(request_id: int, status: str, approved_at) -> None:
-    db = get_db()
-    cursor = db.cursor()
-    cursor.execute("UPDATE course_change_requests SET status = ?, approved_at = ? WHERE id = ?", (status, approved_at, request_id))
-    db.commit()
+    with get_db() as conn:
+        conn.execute(
+            "UPDATE course_change_requests SET status = ?, approved_at = ? WHERE id = ?",
+            (status, approved_at, request_id)
+        )
+        
