@@ -17,7 +17,7 @@ class ConcreteUserFactory(UserFactory):
 
         if role == "student":
             return Student(
-                id=data["id"],
+                id=data.get("id", 0),
                 name=data["name"],
                 email=data["email"],
                 program_id=data.get("program_id"),
@@ -26,14 +26,14 @@ class ConcreteUserFactory(UserFactory):
             )
         elif role == "faculty":
             return Faculty(
-                id=data["id"],
+                id=data.get("id", 0),
                 name=data["name"],
                 email=data["email"],
                 department=data.get("department", "")
             )
         elif role == "admin":
             return Admin(
-                id=data["id"],
+                id=data.get("id", 0),
                 name=data["name"],
                 email=data["email"]
             )
