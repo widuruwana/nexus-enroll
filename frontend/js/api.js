@@ -74,7 +74,7 @@ async function getAcademicProgress() {
 }
 
 
-async function getNotifications() {
+async function getStudentNotifications() {
     const res = await fetch(`${BASE}/student/notifications`, {
         headers: getAuthHeaders()
     });
@@ -82,3 +82,49 @@ async function getNotifications() {
 }
 
 
+// Faculty API Calls
+ 
+async function getRoster(classListingId) {
+    const res = await fetch(`${BASE}/faculty/roster/${classListingId}`, {
+        headers: getAuthHeaders()
+    });
+    return res.json();
+}
+
+
+async function submitGrade(studentId, classListingId, grade) {
+    const res = await fetch(`${BASE}/faculty/grades`, {
+        method: "POST",
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ studentId, classListingId, grade })
+    });
+    return res.json();
+}
+
+
+async function submitBatchGrades(classListingId, grades ) {
+    const res = await fetch(`${BASE}/faculty/grades/batch`, {
+        method: "POST",
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ classListingId, grades })
+    });
+    return res.json();
+}
+
+
+async function submitChangeRequest(courseId, changes) {
+    const res = await fetch(`${BASE}/faculty/change-requests`, {
+        method: "POST",
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ courseId, changes })
+    });
+    return res.json();
+}
+
+
+async function getFacultyNotifications() {
+    const res = await fetch(`${BASE}/faculty/notifications`, {
+        headers: getAuthHeaders(),
+    });
+    return res.json();
+}
