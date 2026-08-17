@@ -17,7 +17,7 @@ from fastapi.responses import JSONResponse
 router = APIRouter()
 
 
-@router.post("/users", status_code=201)
+@router.post("", status_code=201)
 def create_user(body: UserCreate):
     """
     POST /users
@@ -32,10 +32,10 @@ def create_user(body: UserCreate):
         return JSONResponse(status_code=400, content={"error": e.message})
 
 
-@router.get("/users/{user_id}")
+@router.get("/{user_id}")
 def get_user(user_id: int):
     """
-    GET /users/{user_id}
+    GET /{user_id}
     Returns a user by id.
     """
     try:
@@ -44,11 +44,11 @@ def get_user(user_id: int):
         return JSONResponse(status_code=404, content={"error": "User not found."})
 
 
-@router.put("/users/{user_id}")
+@router.put("/{user_id}")
 def update_user(user_id: int, body: UserUpdate,
                 x_user_role: Optional[str] = Header(None)):
     """
-    PUT /users/{user_id}
+    PUT /{user_id}
     Updates a user account. Admin only.
     """
     if x_user_role != "admin":
@@ -63,11 +63,11 @@ def update_user(user_id: int, body: UserUpdate,
         return JSONResponse(status_code=400, content={"error": e.message, "reason": e.reason})
 
 
-@router.delete("/users/{user_id}")
+@router.delete("/{user_id}")
 def deactivate_user(user_id: int,
                     x_user_role: Optional[str] = Header(None)):
     """
-    DELETE /users/{user_id}
+    DELETE /{user_id}
     Deactivates a user account. Admin only.
     """
     if x_user_role != "admin":
@@ -94,11 +94,11 @@ def login(body: LoginRequest):
         )
 
 
-@router.get("/users/{user_id}/progress")
+@router.get("/{user_id}/progress")
 def get_progress(user_id: int,
                  x_user_role: Optional[str] = Header(None)):
     """
-    GET /users/{user_id}/progress
+    GET /{user_id}/progress
     Returns a student's academic progress. Student or admin only.
     """
     if x_user_role not in ("student", "admin"):
