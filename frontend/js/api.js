@@ -1,14 +1,5 @@
 const BASE = "http://localhost:8000";
 
-async function login(email) {
-    const res = await fetch(`${BASE}/users/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email })
-    });
-    return res.json();
-}
-
 function getAuthHeaders() {
     const user = JSON.parse(sessionStorage.getItem("user") || "{}");
     return {
@@ -18,96 +9,112 @@ function getAuthHeaders() {
     };
 }
 
+// Shared fetch wrapper. Every API function below goes through this.
+// fetch() only rejects on network-level failures — it does NOT throw
+// for 4xx/5xx HTTP status codes, so a 409 or 500 response was silently
+// treated as success everywhere, and every caller's catch block never
+// fired no matter what the server actually said. This throws explicitly
+// whenever res.ok is false, so real errors are finally real errors.
+async function request(url, options = {}) {
+    const res = await fetch(url, options);
+    let body = null;
+    try {
+        body = await res.json();
+    } catch {
+        // response had no JSON body (e.g. a 204 No Content)
+    }
+    if (!res.ok) {
+        const message = body && body.error ? body.error : `Request failed with status ${res.status}`;
+        throw new Error(message);
+    }
+    return body;
+}
+
+
+async function login(email) {
+    return request(`${BASE}/users/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email })
+    });
+}
+
 
 // Student API Calls
 
 async function getCourses(filters = {}) {
     const params = new URLSearchParams(filters).toString();
-    const res = await fetch(`${BASE}/student/courses?${params}`, {
+    return request(`${BASE}/student/courses?${params}`, {
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 async function getCourseDetail(courseId) {
-    const res = await fetch(`${BASE}/student/courses/${courseId}`, {
+    return request(`${BASE}/student/courses/${courseId}`, {
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 async function enrolStudent(classListingId) {
-    // student_id is derived server-side from the X-User-ID header, not sent in the body.
-    const res = await fetch(`${BASE}/student/enrolments`, {
+    return request(`${BASE}/student/enrolments`, {
         method: "POST",
         headers: getAuthHeaders(),
         body: JSON.stringify({ class_listing_id: classListingId })
     });
-    return res.json();
 }
 
 async function dropClass(enrolmentId) {
-    const res = await fetch(`${BASE}/student/enrolments/${enrolmentId}`, {
+    return request(`${BASE}/student/enrolments/${enrolmentId}`, {
         method: "DELETE",
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 async function getSchedule() {
-    const res = await fetch(`${BASE}/student/schedule`, {
+    return request(`${BASE}/student/schedule`, {
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 async function getAcademicProgress() {
-    const res = await fetch(`${BASE}/student/progress`, {
+    return request(`${BASE}/student/progress`, {
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 async function getStudentNotifications() {
-    const res = await fetch(`${BASE}/student/notifications`, {
+    return request(`${BASE}/student/notifications`, {
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 
 // Faculty API Calls
 
 async function getRoster(classListingId) {
-    const res = await fetch(`${BASE}/faculty/roster/${classListingId}`, {
+    return request(`${BASE}/faculty/roster/${classListingId}`, {
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 async function submitGrade(enrolmentId, value) {
-    const res = await fetch(`${BASE}/faculty/grades`, {
+    return request(`${BASE}/faculty/grades`, {
         method: "POST",
         headers: getAuthHeaders(),
         body: JSON.stringify({ enrolment_id: enrolmentId, value: value })
     });
-    return res.json();
 }
 
 async function submitBatchGrades(classListingId, grades) {
-    // grades is already an array of {enrolment_id, value} objects — matches
-    // the backend's GradeBody model field names exactly.
-    const res = await fetch(`${BASE}/faculty/grades/batch`, {
+    return request(`${BASE}/faculty/grades/batch`, {
         method: "POST",
         headers: getAuthHeaders(),
         body: JSON.stringify({ class_listing_id: classListingId, grades: grades })
     });
-    return res.json();
 }
 
 async function submitChangeRequest(classListingId, changeType, details) {
-    // faculty_id is derived server-side from the X-User-ID header.
-    const res = await fetch(`${BASE}/faculty/change-requests`, {
+    return request(`${BASE}/faculty/change-requests`, {
         method: "POST",
         headers: getAuthHeaders(),
         body: JSON.stringify({
@@ -116,178 +123,154 @@ async function submitChangeRequest(classListingId, changeType, details) {
             details: details
         })
     });
-    return res.json();
 }
 
 async function getFacultyNotifications() {
-    const res = await fetch(`${BASE}/faculty/notifications`, {
+    return request(`${BASE}/faculty/notifications`, {
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 
 // Admin API Calls
 
 async function createUser(userData) {
-    const res = await fetch(`${BASE}/admin/users`, {
+    return request(`${BASE}/admin/users`, {
         method: "POST",
         headers: getAuthHeaders(),
         body: JSON.stringify(userData)
     });
-    return res.json();
 }
 
 async function updateUser(userId, userData) {
-    const res = await fetch(`${BASE}/admin/users/${userId}`, {
+    return request(`${BASE}/admin/users/${userId}`, {
         method: "PUT",
         headers: getAuthHeaders(),
         body: JSON.stringify(userData)
     });
-    return res.json();
 }
 
 async function deactivateUser(userId) {
-    const res = await fetch(`${BASE}/admin/users/${userId}`, {
+    return request(`${BASE}/admin/users/${userId}`, {
         method: "DELETE",
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 async function createCourse(courseData) {
-    const res = await fetch(`${BASE}/admin/courses`, {
+    return request(`${BASE}/admin/courses`, {
         method: "POST",
         headers: getAuthHeaders(),
         body: JSON.stringify(courseData)
     });
-    return res.json();
 }
 
 async function updateCourse(courseId, courseData) {
-    const res = await fetch(`${BASE}/admin/courses/${courseId}`, {
+    return request(`${BASE}/admin/courses/${courseId}`, {
         method: "PUT",
         headers: getAuthHeaders(),
         body: JSON.stringify(courseData)
     });
-    return res.json();
 }
 
 async function deleteCourse(courseId) {
-    const res = await fetch(`${BASE}/admin/courses/${courseId}`, {
+    return request(`${BASE}/admin/courses/${courseId}`, {
         method: "DELETE",
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 async function createClassListing(classData) {
-    const res = await fetch(`${BASE}/admin/class-listings`, {
+    return request(`${BASE}/admin/class-listings`, {
         method: "POST",
         headers: getAuthHeaders(),
         body: JSON.stringify(classData)
     });
-    return res.json();
 }
 
 async function updateClassListing(classListingId, classListingData) {
-    const res = await fetch(`${BASE}/admin/class-listings/${classListingId}`, {
+    return request(`${BASE}/admin/class-listings/${classListingId}`, {
         method: "PUT",
         headers: getAuthHeaders(),
         body: JSON.stringify(classListingData)
     });
-    return res.json();
 }
 
 async function deleteClassListing(classListingId) {
-    const res = await fetch(`${BASE}/admin/class-listings/${classListingId}`, {
+    return request(`${BASE}/admin/class-listings/${classListingId}`, {
         method: "DELETE",
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 async function createProgram(programData) {
-    const res = await fetch(`${BASE}/admin/programs`, {
+    return request(`${BASE}/admin/programs`, {
         method: "POST",
         headers: getAuthHeaders(),
         body: JSON.stringify(programData)
     });
-    return res.json();
 }
 
 async function updateProgram(programId, programData) {
-    const res = await fetch(`${BASE}/admin/programs/${programId}`, {
+    return request(`${BASE}/admin/programs/${programId}`, {
         method: "PUT",
         headers: getAuthHeaders(),
         body: JSON.stringify(programData)
     });
-    return res.json();
 }
 
 async function enrolOverride(studentId, classListingId) {
-    // admin_id is derived server-side from the X-User-ID header, not sent in the body.
-    const res = await fetch(`${BASE}/admin/enrolments/override`, {
+    return request(`${BASE}/admin/enrolments/override`, {
         method: "POST",
         headers: getAuthHeaders(),
         body: JSON.stringify({ student_id: studentId, class_listing_id: classListingId })
     });
-    return res.json();
 }
 
 async function approveGrade(gradeId) {
-    const res = await fetch(`${BASE}/admin/grades/${gradeId}/approve`, {
+    return request(`${BASE}/admin/grades/${gradeId}/approve`, {
         method: "PUT",
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 async function approveChangeRequest(requestId) {
-    const res = await fetch(`${BASE}/admin/change-requests/${requestId}/approve`, {
+    return request(`${BASE}/admin/change-requests/${requestId}/approve`, {
         method: "PUT",
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 async function getEnrolmentReport(filters = {}) {
     const params = new URLSearchParams(filters).toString();
-    const res = await fetch(`${BASE}/admin/reports/enrolment?${params}`, {
+    return request(`${BASE}/admin/reports/enrolment?${params}`, {
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 async function getWorkloadReport(filters = {}) {
     const params = new URLSearchParams(filters).toString();
-    const res = await fetch(`${BASE}/admin/reports/workload?${params}`, {
+    return request(`${BASE}/admin/reports/workload?${params}`, {
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 async function getPopularityReport() {
-    // Real backend function takes no filters at all.
-    const res = await fetch(`${BASE}/admin/reports/popularity`, {
+    return request(`${BASE}/admin/reports/popularity`, {
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 async function getCapacityReport(threshold, department = null) {
-    // threshold is required by the backend — previously never collected anywhere.
     const params = new URLSearchParams({ threshold });
     if (department) params.append("department", department);
-    const res = await fetch(`${BASE}/admin/reports/capacity?${params}`, {
+    return request(`${BASE}/admin/reports/capacity?${params}`, {
         headers: getAuthHeaders()
     });
-    return res.json();
 }
 
 async function getAdminNotifications() {
-    const res = await fetch(`${BASE}/admin/notifications`, {
+    return request(`${BASE}/admin/notifications`, {
         headers: getAuthHeaders()
     });
-    return res.json();
 }

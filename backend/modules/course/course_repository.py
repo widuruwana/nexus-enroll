@@ -24,8 +24,14 @@ def insert_course(data: dict) -> dict:
                  json.dumps(data.get("prerequisite_ids", [])))
             )
             course_id = cursor.lastrowid
-    except sqlite3.IntegrityError:
-        raise ConflictError(f"Course number '{data['course_number']}' is already in use.")
+    except sqlite3.IntegrityError as e:
+        # Previously any IntegrityError here, regardless of actual cause,
+        # was blamed on a duplicate course_number. A NOT NULL violation
+        # (e.g. an empty department field) was mislabeled as "course
+        # number already in use" — pointing at the wrong field entirely.
+        if "UNIQUE constraint failed" in str(e) and "course_number" in str(e):
+            raise ConflictError(f"Course number '{data['course_number']}' is already in use.")
+        raise ConflictError(f"Could not create course: {e}")
 
     return fetch_course(course_id)
 
