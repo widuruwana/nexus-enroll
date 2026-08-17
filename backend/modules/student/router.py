@@ -59,7 +59,19 @@ def drop_class(enrolment_id: int, x_user_id: int = Header(...)):
 
 @router.get("/schedule")
 def get_schedule(x_user_id: int = Header(...)):
-    return facade.get_schedule(x_user_id)
+    """
+    Previously returned the bare list from facade.get_schedule() directly,
+    e.g. [{...}, {...}]. student.js expects {"student_id": ..., "enrolments": [...]}
+    — calling data.enrolments.forEach() on a bare array is undefined,
+    which throws immediately and silently, since this call happens on
+    page load with no surrounding try/catch anywhere in the frontend.
+    Also had no error handling at all, unlike every other endpoint here.
+    """
+    try:
+        schedule = facade.get_schedule(x_user_id)
+        return {"student_id": x_user_id, "enrolments": schedule}
+    except NotFoundError as e:
+        return JSONResponse(status_code=404, content={"error": str(e)})
 
 
 @router.get("/progress")

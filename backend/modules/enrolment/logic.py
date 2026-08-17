@@ -35,13 +35,10 @@ def enrol(student_id: int, class_listing_id: int) -> dict:
     Strategy pattern: adding a new validation rule = add a new strategy class
     in strategies.py and append it to the validators list below. No changes here.
     """
-    # Check already enrolled or waitlisted
     existing = repository.get_enrolment_for_student_and_listing(student_id, class_listing_id)
     if existing:
         raise ConflictError("Student is already enrolled or waitlisted for this ClassListing.")
 
-    # Run validation strategy chain
-    # CapacityCheck always passes — capacity outcome is determined below
     validators = [PrerequisiteCheck(), TimeConflictCheck(), CapacityCheck()]
 
     for validator in validators:
@@ -49,12 +46,10 @@ def enrol(student_id: int, class_listing_id: int) -> dict:
         if not passed:
             raise ValidationError(reason, f"Enrolment validation failed: {reason}")
 
-    # Determine enrolled vs waitlisted based on capacity
     from modules.course.logic import get_class_listing
     class_listing = get_class_listing(class_listing_id)
 
     if class_listing.is_full():
-        # Waitlist the student
         next_position = repository.get_max_waitlist_position(class_listing_id) + 1
         enrolment = repository.create_enrolment(
             student_id=student_id,
@@ -63,7 +58,6 @@ def enrol(student_id: int, class_listing_id: int) -> dict:
             waitlist_position=next_position
         )
     else:
-        # Enrol the student inside a transaction
         with get_db() as conn:
             timestamp = datetime.now().isoformat()
             cursor = conn.execute(
@@ -109,24 +103,19 @@ def drop(enrolment_id: int) -> dict:
     student_id = enrolment["student_id"]
     promoted_student_id = None
 
-    # Fetch course_id for the event payload
     from modules.course.logic import get_class_listing
     class_listing = get_class_listing(class_listing_id)
     course_id = class_listing.course_id
 
-    # Run the full drop + waitlist promotion as one transaction
     with get_db() as conn:
-        # 1. Mark as dropped
         conn.execute(
             "UPDATE enrolments SET status = 'dropped', waitlist_position = NULL WHERE id = ?",
             (enrolment_id,)
         )
 
-        # 2. Decrement capacity / promote waitlist only if we freed a seat
         if enrolment["status"] == "enrolled":
             repository.decrement_enrolled_count(class_listing_id, conn)
 
-            # 3. Promote next waitlisted student if one exists
             next_waitlisted = conn.execute(
                 """
                 SELECT * FROM enrolments
@@ -197,7 +186,6 @@ def get_student_schedule(student_id: int) -> list:
     from modules.course.logic import get_class_listing, get_course
     from modules.user.logic import get_student
 
-    # Verify student exists
     get_student(student_id)
 
     enrolments = repository.get_enrolments_for_student(student_id)
@@ -208,7 +196,6 @@ def get_student_schedule(student_id: int) -> list:
             listing = get_class_listing(enrolment["class_listing_id"])
             course = get_course(listing.course_id)
 
-            # Fetch instructor name from users table
             with get_db() as conn:
                 instructor = conn.execute(
                     "SELECT name FROM users WHERE id = ?",
@@ -229,11 +216,19 @@ def get_student_schedule(student_id: int) -> list:
                 "waitlist_position": enrolment["waitlist_position"],
                 "enrolled_at": enrolment["timestamp"]
             })
-        except Exception:
-            # If a ClassListing or Course no longer exists, skip it gracefully
+        except Exception as e:
+            # TEMPORARY DIAGNOSTIC — previously this silently swallowed
+            # every exception with zero trace anywhere, making a missing
+            # schedule entry impossible to diagnose. Remove this print
+            # once the real cause is found and fixed, but keep the
+            # continue so one bad entry doesn't break the whole schedule.
+            print(f"[SCHEDULE BUILD ERROR] enrolment_id={enrolment['id']} "
+                  f"class_listing_id={enrolment['class_listing_id']}: "
+                  f"{type(e).__name__}: {e}")
             continue
 
     return schedule
+
 
 def get_enrolment_by_id(enrolment_id: int) -> dict:
     """

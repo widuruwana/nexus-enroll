@@ -23,15 +23,17 @@ async function loadCourses(filters = {}) {
 }
 
 async function handleEnrol(classListingId) {
-    // student_id no longer needs to be read here — the backend derives it
-    // from the X-User-ID header automatically.
     try {
         await enrolStudent(classListingId);
         alert("Enrolled successfully!");
-        loadSchedule();
-        loadCourses();
+        await loadSchedule();
+        await loadCourses();
     } catch (err) {
-        alert("Enrolment failed.");
+        // Previously this always showed "Enrolment failed." with no
+        // detail, and loadSchedule()/loadCourses() were called without
+        // await — meaning if THEY failed, that failure happened outside
+        // this try/catch entirely and was invisible. Both fixed here.
+        alert(`Enrolment failed: ${err.message}`);
     }
 }
 
@@ -39,9 +41,9 @@ async function handleDrop(enrolmentId) {
     try {
         await dropClass(enrolmentId);
         alert("Dropped successfully!");
-        loadSchedule();
+        await loadSchedule();
     } catch (err) {
-        alert("Drop failed.");
+        alert(`Drop failed: ${err.message}`);
     }
 }
 
