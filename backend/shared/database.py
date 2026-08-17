@@ -42,6 +42,12 @@ def init_db() -> None:
     Creates all database tables if they do not already exist.
     Called once on application startup from backend/main.py.
     Each module owns its own tables — no module reads or writes another's tables directly.
+
+    NOTE: this is CREATE TABLE IF NOT EXISTS throughout. SQLite does not
+    retroactively apply schema changes (new columns, new constraints) to
+    a table that already exists on disk. If you change any table
+    definition below, delete nexusenroll.db and let this function
+    recreate it, or the change will silently not take effect.
     """
     with get_db() as conn:
 
@@ -102,9 +108,14 @@ def init_db() -> None:
                 schedule        TEXT    NOT NULL,
                 room            TEXT    NOT NULL,
                 capacity        INTEGER NOT NULL,
-                enrolled_count  INTEGER NOT NULL DEFAULT 0
+                enrolled_count  INTEGER NOT NULL DEFAULT 0,
+                UNIQUE(course_id, instructor_id, semester, schedule, room)
             )
         """)
+        # UNIQUE constraint prevents the exact same instructor teaching the
+        # exact same course at the exact same time in the exact same room
+        # from being submitted as two separate listings. Added after manual
+        # testing showed duplicate submissions silently created two rows.
 
         conn.execute("""
             CREATE TABLE IF NOT EXISTS programs (
@@ -174,3 +185,4 @@ def init_db() -> None:
         """)
 
         conn.commit()
+        

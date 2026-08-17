@@ -15,7 +15,7 @@ from modules.course.models import (
     CourseCreate, CourseUpdate, ClassListingCreate, ClassListingUpdate,
     ProgramCreate, ProgramUpdate, ChangeRequestCreate
 )
-from shared.exceptions import NotFoundError, InvalidStateTransitionError
+from shared.exceptions import NotFoundError, ConflictError, InvalidStateTransitionError
 
 router = APIRouter(tags=["Course Module"])
 
@@ -54,7 +54,10 @@ def create_course(data: CourseCreate, x_user_role: Optional[str] = Header(None))
     denied = _admin_required(x_user_role)
     if denied:
         return denied
-    return logic.create_course(data.model_dump())
+    try:
+        return logic.create_course(data.model_dump())
+    except ConflictError as e:
+        return JSONResponse(status_code=409, content={"error": e.message})
 
 
 @router.put("/courses/{id}")
@@ -88,7 +91,10 @@ def create_class_listing(data: ClassListingCreate, x_user_role: Optional[str] = 
     denied = _admin_required(x_user_role)
     if denied:
         return denied
-    return logic.create_class_listing(data.model_dump())
+    try:
+        return logic.create_class_listing(data.model_dump())
+    except ConflictError as e:
+        return JSONResponse(status_code=409, content={"error": e.message})
 
 
 @router.put("/class-listings/{id}")
@@ -201,4 +207,3 @@ def capacity_report(threshold: float, department: Optional[str] = None,
     if denied:
         return denied
     return reporting.capacity_report(threshold, department)
-                         

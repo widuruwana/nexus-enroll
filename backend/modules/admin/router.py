@@ -116,7 +116,10 @@ def create_class_listing(body: ClassListingCreateBody, x_user_role: Optional[str
     denied = _admin_required(x_user_role)
     if denied:
         return denied
-    return facade.create_class_listing(body.model_dump())
+    try:
+        return facade.create_class_listing(body.model_dump())
+    except ConflictError as e:
+        return JSONResponse(status_code=409, content={"error": e.message})
 
 
 @router.put("/class-listings/{class_listing_id}")

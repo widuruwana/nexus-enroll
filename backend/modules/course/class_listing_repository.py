@@ -4,19 +4,27 @@ course/class_listing_repository.py
 Database access for the class_listings table.
 """
 
+import sqlite3
 from shared.database import get_db
+from shared.exceptions import ConflictError
 
 
 def insert_class_listing(data: dict) -> dict:
-    with get_db() as conn:
-        cursor = conn.execute(
-            """INSERT INTO class_listings
-               (course_id, instructor_id, semester, schedule, room, capacity, enrolled_count)
-               VALUES (?, ?, ?, ?, ?, ?, 0)""",
-            (data["course_id"], data["instructor_id"], data["semester"],
-             data["schedule"], data["room"], data["capacity"])
+    try:
+        with get_db() as conn:
+            cursor = conn.execute(
+                """INSERT INTO class_listings
+                   (course_id, instructor_id, semester, schedule, room, capacity, enrolled_count)
+                   VALUES (?, ?, ?, ?, ?, ?, 0)""",
+                (data["course_id"], data["instructor_id"], data["semester"],
+                 data["schedule"], data["room"], data["capacity"])
+            )
+            listing_id = cursor.lastrowid
+    except sqlite3.IntegrityError:
+        raise ConflictError(
+            "A class listing with this course, instructor, semester, "
+            "schedule, and room already exists."
         )
-        listing_id = cursor.lastrowid
 
     return fetch_class_listing(listing_id)
 
