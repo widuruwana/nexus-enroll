@@ -11,7 +11,14 @@ from typing import Optional
 
 
 class EnrolRequest(BaseModel):
-    student_id: int
+    """
+    student_id was previously part of this model and trusted directly
+    from the request body. Since this endpoint (POST /enrolments) is
+    mounted directly, not just reachable through the student facade,
+    that let any caller enrol as any student by editing the body.
+    student_id is now always derived from the X-User-ID header in
+    router.py instead.
+    """
     class_listing_id: int
 
 
@@ -54,3 +61,4 @@ class ScheduleItem(BaseModel):
 class ScheduleResponse(BaseModel):
     student_id: int
     enrolments: list[ScheduleItem]
+    
