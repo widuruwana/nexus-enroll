@@ -234,3 +234,14 @@ def get_student_schedule(student_id: int) -> list:
             continue
 
     return schedule
+
+def get_enrolment_by_id(enrolment_id: int) -> dict:
+    """
+    Fetches a single enrolment by id, raising NotFoundError if it does
+    not exist. Used by student/facade.py to verify ownership before
+    allowing a drop.
+    """
+    enrolment = repository.get_enrolment(enrolment_id)
+    if not enrolment:
+        raise NotFoundError("Enrolment", enrolment_id)
+    return enrolment
