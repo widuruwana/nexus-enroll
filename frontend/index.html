@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusEnroll</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- LOGIN VIEW -->
+    <div id="login-view">
+        <h2>NexusEnroll Login</h2>
+        <input type="email" id="login-email" placeholder="Email">
+        <button id="login-btn">Login</button>
+        <p id="login-error" class="error"></p>
+    </div>
+
+    <!-- STUDENT VIEW -->
+    <div id="student-view" hidden>
+        <h2>Student Dashboard</h2>
+
+        <h3>Browse Courses</h3>
+        <div>
+            <input type="text" id="search-department" placeholder="Department">
+            <input type="text" id="search-keyword" placeholder="Keyword">
+            <button id="search-btn">Search</button>
+        </div>
+        <div id="course-list"></div>
+
+        <h3>My Schedule</h3>
+        <div id="schedule-list"></div>
+
+        <h3>Academic Progress</h3>
+        <div id="progress-list"></div>
+
+        <h3>Notifications</h3>
+        <div id="student-notifications-list"></div>
+    </div>
+
+    <!-- FACULTY VIEW -->
+    <div id="faculty-view" hidden>
+        <h2>Faculty Dashboard</h2>
+
+        <h3>Roster</h3>
+        <div>
+            <input type="text" id="roster-class-id" placeholder="Class Listing ID">
+            <button id="load-roster-btn">Load Roster</button>
+        </div>
+        <div id="roster-list"></div>
+        <button id="submit-batch-btn">Submit All Grades</button>
+
+        <h3>Course Change Request</h3>
+        <div>
+            <input type="text" id="change-course-id" placeholder="Course ID">
+            <input type="text" id="change-description" placeholder="New Description">
+            <button id="change-request-btn">Submit Request</button>
+        </div>
+
+        <h3>Notifications</h3>
+        <div id="faculty-notifications-list"></div>
+    </div>
+
+    <!-- ADMIN VIEW -->
+    <div id="admin-view" hidden>
+        <h2>Admin Dashboard</h2>
+
+        <h3>User Management</h3>
+        <div>
+            <input type="text" id="user-name" placeholder="Name">
+            <input type="email" id="user-email" placeholder="Email">
+            <input type="text" id="user-role" placeholder="Role (student/faculty/admin)">
+            <button id="create-user-btn">Create User</button>
+        </div>
+        <br>
+        <div>
+            <input type="text" id="deactivate-user-id" placeholder="User ID to deactivate">
+            <button id="deactivate-user-btn">Deactivate User</button>
+        </div>
+
+        <h3>Course Management</h3>
+        <div>
+            <input type="text" id="course-name" placeholder="Course Name">
+            <input type="text" id="course-department" placeholder="Department">
+            <button id="create-course-btn">Create Course</button>
+        </div>
+        <br>
+        <div>
+            <input type="text" id="delete-course-id" placeholder="Course ID to delete">
+            <button id="delete-course-btn">Delete Course</button>
+        </div>
+
+        <h3>Enrolment Override</h3>
+        <div>
+            <input type="text" id="override-student-id" placeholder="Student ID">
+            <input type="text" id="override-class-id" placeholder="Class Listing ID">
+            <button id="override-btn">Force Enrol</button>
+        </div>
+
+        <h3>Approvals</h3>
+        <div>
+            <input type="text" id="approve-grade-id" placeholder="Grade ID">
+            <button id="approve-grade-btn">Approve Grade</button>
+        </div>
+        <br>
+        <div>
+            <input type="text" id="approve-request-id" placeholder="Change Request ID">
+            <button id="approve-request-btn">Approve Change Request</button>
+        </div>
+
+        <h3>Reports</h3>
+        <div>
+            <button id="report-enrolment-btn">Enrolment Report</button>
+            <button id="report-workload-btn">Workload Report</button>
+            <button id="report-popularity-btn">Popularity Report</button>
+            <button id="report-capacity-btn">Capacity Report</button>
+        </div>
+        <pre id="report-output"></pre>
+
+        <h3>Notifications</h3>
+        <div id="admin-notifications-list"></div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/student.js"></script>
+    <script src="js/faculty.js"></script>
+    <script src="js/admin.js"></script>
+
+    <script>
+        document.getElementById("login-btn").addEventListener("click", async () => {
+            const email = document.getElementById("login-email").value;
+
+            try {
+                const user = await login(email);
+
+                if (!user || !user.role) {
+                    document.getElementById("login-error").textContent = "Login failed. Check your email.";
+                    return;
+                }
+
+                sessionStorage.setItem("user", JSON.stringify(user));
+                document.getElementById("login-view").hidden = true;
+
+                if (user.role === "student") {
+                    document.getElementById("student-view").hidden = false;
+                    initStudentView();
+                } else if (user.role === "faculty") {
+                    document.getElementById("faculty-view").hidden = false;
+                    initFacultyView();
+                } else if (user.role === "admin") {
+                    document.getElementById("admin-view").hidden = false;
+                    initAdminView();
+                }
+
+            } catch (err) {
+                document.getElementById("login-error").textContent = "Something went wrong. Try again.";
+            }
+        });
+    </script>
+
+</body>
+</html>

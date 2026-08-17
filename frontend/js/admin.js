@@ -1,0 +1,119 @@
+// Admin view logic
+
+async function handleCreateUser() {
+    const userData = {
+        name: document.getElementById("user-name").value,
+        email: document.getElementById("user-email").value,
+        role: document.getElementById("user-role").value
+    };
+    try {
+        await createUser(userData);
+        alert("User created!");
+    } catch (err) {
+        alert("User creation failed.");
+    }
+}
+
+async function handleDeactivateUser() {
+    const userId = document.getElementById("deactivate-user-id").value;
+    try {
+        await deactivateUser(userId);
+        alert("User deactivated!");
+    } catch (err) {
+        alert("Deactivation failed.");
+    }
+}
+
+async function handleCreateCourse() {
+    const courseData = {
+        name: document.getElementById("course-name").value,
+        department: document.getElementById("course-department").value
+    };
+    try {
+        await createCourse(courseData);
+        alert("Course created!");
+    } catch (err) {
+        alert("Course creation failed.");
+    }
+}
+
+async function handleDeleteCourse() {
+    const courseId = document.getElementById("delete-course-id").value;
+    try {
+        await deleteCourse(courseId);
+        alert("Course deleted!");
+    } catch (err) {
+        alert("Deletion failed.");
+    }
+}
+
+async function handleEnrolOverride() {
+    const studentId = document.getElementById("override-student-id").value;
+    const classListingId = document.getElementById("override-class-id").value;
+    try {
+        await enrolOverride(studentId, classListingId);
+        alert("Override enrolled!");
+    } catch (err) {
+        alert("Override failed.");
+    }
+}
+
+async function handleApproveGrade() {
+    const gradeId = document.getElementById("approve-grade-id").value;
+    try {
+        await approveGrade(gradeId);
+        alert("Grade approved!");
+    } catch (err) {
+        alert("Approval failed.");
+    }
+}
+
+async function handleApproveChangeRequest() {
+    const requestId = document.getElementById("approve-request-id").value;
+    try {
+        await approveChangeRequest(requestId);
+        alert("Change request approved!");
+    } catch (err) {
+        alert("Approval failed.");
+    }
+}
+
+async function loadReport(reportType) {
+    let data;
+    if (reportType === "enrolment") data = await getEnrolmentReport();
+    if (reportType === "workload") data = await getWorkloadReport();
+    if (reportType === "popularity") data = await getPopularityReport();
+    if (reportType === "capacity") data = await getCapacityReport();
+
+    const container = document.getElementById("report-output");
+    container.textContent = JSON.stringify(data, null, 2);
+}
+
+async function loadAdminNotifications() {
+    const data = await getAdminNotifications();
+    const container = document.getElementById("admin-notifications-list");
+    container.innerHTML = "";
+
+    data.forEach(n => {
+        const div = document.createElement("div");
+        div.textContent = n.message;
+        container.appendChild(div);
+    });
+}
+
+function initAdminView() {
+    document.getElementById("create-user-btn").addEventListener("click", handleCreateUser);
+    document.getElementById("deactivate-user-btn").addEventListener("click", handleDeactivateUser);
+    document.getElementById("create-course-btn").addEventListener("click", handleCreateCourse);
+    document.getElementById("delete-course-btn").addEventListener("click", handleDeleteCourse);
+    document.getElementById("override-btn").addEventListener("click", handleEnrolOverride);
+    document.getElementById("approve-grade-btn").addEventListener("click", handleApproveGrade);
+    document.getElementById("approve-request-btn").addEventListener("click", handleApproveChangeRequest);
+
+    document.getElementById("report-enrolment-btn").addEventListener("click", () => loadReport("enrolment"));
+    document.getElementById("report-workload-btn").addEventListener("click", () => loadReport("workload"));
+    document.getElementById("report-popularity-btn").addEventListener("click", () => loadReport("popularity"));
+    document.getElementById("report-capacity-btn").addEventListener("click", () => loadReport("capacity"));
+
+    loadAdminNotifications();
+}
