@@ -25,8 +25,9 @@ jobs:
 
       - name: Run unit tests
         working-directory: backend
-        run: pytest modules/ -v
+        run: pytest -v
 
       - name: Run integration demo (required test driver)
         working-directory: .
         run: python scripts/demo_scenarios.py
+        
