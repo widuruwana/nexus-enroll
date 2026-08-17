@@ -92,11 +92,11 @@ async function getRoster(classListingId) {
 }
 
 
-async function submitGrade(studentId, classListingId, grade) {
+async function submitGrade(enrolmentId, grade) {
     const res = await fetch(`${BASE}/faculty/grades`, {
         method: "POST",
         headers: getAuthHeaders(),
-        body: JSON.stringify({ studentId, classListingId, grade })
+        body: JSON.stringify({ enrolmentId, grade: grade })
     });
     return res.json();
 }

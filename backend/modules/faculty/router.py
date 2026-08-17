@@ -11,7 +11,7 @@ def get_roster(class_listing_id: int):
 
 @router.post("/grades")
 def submit_grade(data: dict):
-    return facade.submit_grade(data["studentId"], data["classListingId"], data["grade"])
+    return facade.submit_grade(data["enrolmentId"], data["grade"])
 
 
 @router.post("/grades/batch")

@@ -5,20 +5,26 @@ async function loadRoster(classListingId) {
     const container = document.getElementById("roster-list");
     container.innerHTML = "";
 
-    data.forEach(student => {
+    data.students.forEach(student => {
         const div = document.createElement("div");
+        const alreadyGraded = student.grade !== null;
         div.innerHTML = `${student.name} (${student.email})
-            <input type="text" placeholder="Grade" id="grade-input-${student.id}">
-            <button onclick="handleSubmitGrade(${student.id}, ${classListingId})">Submit</button>`;
+            <input type="text" placeholder="Grade" id="grade-input-${student.enrolment_id}"
+                value="${alreadyGraded ? student.grade : ''}" ${alreadyGraded ? 'disabled' : ''}>
+            <button onclick="handleSubmitGrade(${student.enrolment_id}, ${classListingId})"
+                ${alreadyGraded ? 'disabled' : ''}>Submit</button>`;
         container.appendChild(div);
     });
 }
 
-async function handleSubmitGrade(studentId, classListingId) {
-    const grade = document.getElementById(`grade-input-${studentId}`).value;
+async function handleSubmitGrade(enrolmentId, classListingId) {
+    const input = document.getElementById(`grade-input-${enrolmentId}`);
+    const grade = input.value;
     try {
-        await submitGrade(studentId, classListingId, grade);
+        await submitGrade(enrolmentId, grade);
         alert("Grade submitted!");
+        input.disabled = true;
+        input.nextElementSibling.disabled = true;  
     } catch (err) {
         alert("Grade submission failed.");
     }
@@ -28,9 +34,10 @@ async function handleSubmitBatch(classListingId) {
     const inputs = document.querySelectorAll("[id^='grade-input-']");
     const grades = [];
     inputs.forEach(input => {
-        const studentId = input.id.replace("grade-input-", "");
+        if (input.disabled) return;
+        const enrolmentId = input.id.replace("grade-input-", "");
         if (input.value) {
-            grades.push({ studentId: Number(studentId), grade: input.value });
+            grades.push({ enrolment_id: Number(enrolmentId), value: input.value });
         }
     });
 

@@ -28,6 +28,7 @@ async function handleEnrol(classListingId) {
         await enrolStudent(user.id, classListingId);
         alert("Enrolled successfully!");
         loadSchedule();
+        loadCourses();
     } catch (err) {
         alert("Enrolment failed.");
     }
@@ -48,7 +49,7 @@ async function loadSchedule() {
     const container = document.getElementById("schedule-list");
     container.innerHTML = "";
 
-    data.forEach(item => {
+    data.filter(item => item.status !== "dropped").forEach(item => {
         const div = document.createElement("div");
         div.textContent = `${item.course_name} - ${item.schedule}`;
         const btn = document.createElement("button");

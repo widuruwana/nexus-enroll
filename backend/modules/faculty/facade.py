@@ -9,8 +9,8 @@ from modules.notification.repository import fetch_notifications
 def get_roster(class_listing_id):
     return fetch_roster(class_listing_id)
 
-def submit_grade(student_id, class_listing_id, grade):
-    return save_grade(student_id, class_listing_id, grade)
+def submit_grade(enrolment_id, value):
+    return save_grade(enrolment_id, value)
 
 def submit_batch_grades(class_listing_id, grades ):
     return save_batch_grades(class_listing_id, grades)
