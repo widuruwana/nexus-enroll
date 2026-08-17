@@ -23,9 +23,10 @@ async function loadCourses(filters = {}) {
 }
 
 async function handleEnrol(classListingId) {
-    const user = JSON.parse(sessionStorage.getItem("user"));
+    // student_id no longer needs to be read here — the backend derives it
+    // from the X-User-ID header automatically.
     try {
-        await enrolStudent(user.id, classListingId);
+        await enrolStudent(classListingId);
         alert("Enrolled successfully!");
         loadSchedule();
         loadCourses();
@@ -49,13 +50,12 @@ async function loadSchedule() {
     const container = document.getElementById("schedule-list");
     container.innerHTML = "";
 
-    data.filter(item => item.status !== "dropped").forEach(item => {
+    data.enrolments.forEach(e => {
         const div = document.createElement("div");
-        div.textContent = `${item.course_name} - ${item.schedule}`;
-        const btn = document.createElement("button");
-        btn.textContent = "Drop";
-        btn.addEventListener("click", () => handleDrop(item.enrolment_id));
-        div.appendChild(btn);
+        div.innerHTML = `${e.course_name} (${e.course_number}) - ${e.status}
+            ${e.status === "enrolled" || e.status === "waitlisted"
+                ? `<button onclick="handleDrop(${e.enrolment_id})">Drop</button>`
+                : ""}`;
         container.appendChild(div);
     });
 }
@@ -63,13 +63,14 @@ async function loadSchedule() {
 async function loadProgress() {
     const data = await getAcademicProgress();
     const container = document.getElementById("progress-list");
-    container.innerHTML = "";
-
-    data.completed_courses.forEach(c => {
-        const div = document.createElement("div");
-        div.textContent = `${c.course_name} - Grade: ${c.grade}`;
-        container.appendChild(div);
-    });
+    container.innerHTML = `
+        <p>Program: ${data.program_name}</p>
+        <p>Credits: ${data.total_credits_completed} / ${data.total_credits_required}</p>
+        <h4>Completed</h4>
+        <ul>${data.completed_courses.map(c => `<li>${c.course_name} - ${c.grade}</li>`).join("")}</ul>
+        <h4>Remaining</h4>
+        <ul>${data.remaining_courses.map(c => `<li>${c.course_name}</li>`).join("")}</ul>
+    `;
 }
 
 async function loadStudentNotifications() {
@@ -77,7 +78,7 @@ async function loadStudentNotifications() {
     const container = document.getElementById("student-notifications-list");
     container.innerHTML = "";
 
-    data.forEach(n => {
+    data.notifications.forEach(n => {
         const div = document.createElement("div");
         div.textContent = n.message;
         container.appendChild(div);
@@ -86,11 +87,10 @@ async function loadStudentNotifications() {
 
 function initStudentView() {
     document.getElementById("search-btn").addEventListener("click", () => {
-        const filters = {
+        loadCourses({
             department: document.getElementById("search-department").value,
             keyword: document.getElementById("search-keyword").value
-        };
-        loadCourses(filters);
+        });
     });
 
     loadCourses();

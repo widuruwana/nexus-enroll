@@ -17,7 +17,7 @@ async function handleCreateUser() {
 async function handleDeactivateUser() {
     const userId = document.getElementById("deactivate-user-id").value;
     try {
-        await deactivateUser(userId);
+        await deactivateUser(Number(userId));
         alert("User deactivated!");
     } catch (err) {
         alert("Deactivation failed.");
@@ -27,7 +27,11 @@ async function handleDeactivateUser() {
 async function handleCreateCourse() {
     const courseData = {
         name: document.getElementById("course-name").value,
-        department: document.getElementById("course-department").value
+        course_number: document.getElementById("course-number").value,
+        department: document.getElementById("course-department").value,
+        description: document.getElementById("course-description").value,
+        credits: Number(document.getElementById("course-credits").value),
+        prerequisite_ids: []
     };
     try {
         await createCourse(courseData);
@@ -40,7 +44,7 @@ async function handleCreateCourse() {
 async function handleDeleteCourse() {
     const courseId = document.getElementById("delete-course-id").value;
     try {
-        await deleteCourse(courseId);
+        await deleteCourse(Number(courseId));
         alert("Course deleted!");
     } catch (err) {
         alert("Deletion failed.");
@@ -51,7 +55,7 @@ async function handleEnrolOverride() {
     const studentId = document.getElementById("override-student-id").value;
     const classListingId = document.getElementById("override-class-id").value;
     try {
-        await enrolOverride(studentId, classListingId);
+        await enrolOverride(Number(studentId), Number(classListingId));
         alert("Override enrolled!");
     } catch (err) {
         alert("Override failed.");
@@ -61,7 +65,7 @@ async function handleEnrolOverride() {
 async function handleApproveGrade() {
     const gradeId = document.getElementById("approve-grade-id").value;
     try {
-        await approveGrade(gradeId);
+        await approveGrade(Number(gradeId));
         alert("Grade approved!");
     } catch (err) {
         alert("Approval failed.");
@@ -71,7 +75,7 @@ async function handleApproveGrade() {
 async function handleApproveChangeRequest() {
     const requestId = document.getElementById("approve-request-id").value;
     try {
-        await approveChangeRequest(requestId);
+        await approveChangeRequest(Number(requestId));
         alert("Change request approved!");
     } catch (err) {
         alert("Approval failed.");
@@ -80,10 +84,20 @@ async function handleApproveChangeRequest() {
 
 async function loadReport(reportType) {
     let data;
-    if (reportType === "enrolment") data = await getEnrolmentReport();
-    if (reportType === "workload") data = await getWorkloadReport();
-    if (reportType === "popularity") data = await getPopularityReport();
-    if (reportType === "capacity") data = await getCapacityReport();
+
+    if (reportType === "enrolment") {
+        data = await getEnrolmentReport();
+    } else if (reportType === "workload") {
+        data = await getWorkloadReport();
+    } else if (reportType === "popularity") {
+        data = await getPopularityReport();
+    } else if (reportType === "capacity") {
+        // threshold is required by the backend — previously never collected
+        // anywhere in the UI, so this report could never actually be run.
+        const thresholdInput = document.getElementById("capacity-threshold").value;
+        const threshold = thresholdInput ? Number(thresholdInput) : 0.9;
+        data = await getCapacityReport(threshold);
+    }
 
     const container = document.getElementById("report-output");
     container.textContent = JSON.stringify(data, null, 2);
@@ -94,7 +108,7 @@ async function loadAdminNotifications() {
     const container = document.getElementById("admin-notifications-list");
     container.innerHTML = "";
 
-    data.forEach(n => {
+    data.notifications.forEach(n => {
         const div = document.createElement("div");
         div.textContent = n.message;
         container.appendChild(div);

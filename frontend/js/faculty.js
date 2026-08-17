@@ -19,12 +19,12 @@ async function loadRoster(classListingId) {
 
 async function handleSubmitGrade(enrolmentId, classListingId) {
     const input = document.getElementById(`grade-input-${enrolmentId}`);
-    const grade = input.value;
+    const value = input.value;
     try {
-        await submitGrade(enrolmentId, grade);
+        await submitGrade(enrolmentId, value);
         alert("Grade submitted!");
         input.disabled = true;
-        input.nextElementSibling.disabled = true;  
+        input.nextElementSibling.disabled = true;
     } catch (err) {
         alert("Grade submission failed.");
     }
@@ -50,13 +50,14 @@ async function handleSubmitBatch(classListingId) {
 }
 
 async function handleChangeRequest() {
-    const courseId = document.getElementById("change-course-id").value;
-    const changes = {
-        description: document.getElementById("change-description").value
-    };
+    // Previously read a "Course ID" field and sent it as courseId, but a
+    // change request is submitted against a ClassListing, not a Course.
+    // The field and variable are now correctly named to match.
+    const classListingId = document.getElementById("change-class-listing-id").value;
+    const details = document.getElementById("change-description").value;
 
     try {
-        await submitChangeRequest(courseId, changes);
+        await submitChangeRequest(Number(classListingId), "description", details);
         alert("Change request submitted!");
     } catch (err) {
         alert("Change request failed.");
@@ -68,7 +69,7 @@ async function loadFacultyNotifications() {
     const container = document.getElementById("faculty-notifications-list");
     container.innerHTML = "";
 
-    data.forEach(n => {
+    data.notifications.forEach(n => {
         const div = document.createElement("div");
         div.textContent = n.message;
         container.appendChild(div);
@@ -78,12 +79,12 @@ async function loadFacultyNotifications() {
 function initFacultyView() {
     document.getElementById("load-roster-btn").addEventListener("click", () => {
         const classListingId = document.getElementById("roster-class-id").value;
-        loadRoster(classListingId);
+        loadRoster(Number(classListingId));
     });
 
     document.getElementById("submit-batch-btn").addEventListener("click", () => {
         const classListingId = document.getElementById("roster-class-id").value;
-        handleSubmitBatch(classListingId);
+        handleSubmitBatch(Number(classListingId));
     });
 
     document.getElementById("change-request-btn").addEventListener("click", handleChangeRequest);

@@ -1,5 +1,19 @@
+"""
+student/router.py
+
+HTTP routing layer for the student facade.
+student_id is always derived from the X-User-ID header, never trusted
+from the request body — previously enrol_student trusted a client-supplied
+studentId, letting any caller enrol as any other student.
+"""
+
 from fastapi import APIRouter, Header
+from fastapi.responses import JSONResponse
+from typing import Optional
+
 from . import facade
+from .models import EnrolBody
+from shared.exceptions import ValidationError, ConflictError, NotFoundError, ForbiddenError
 
 router = APIRouter()
 
@@ -13,17 +27,34 @@ def browse_courses(department: str | None = None, course_number: str | None = No
 
 @router.get("/courses/{course_id}")
 def get_course_detail(course_id: int):
-    return facade.get_course_detail(course_id)
+    try:
+        return facade.get_course_detail_view(course_id)
+    except NotFoundError as e:
+        return JSONResponse(status_code=404, content={"error": str(e)})
 
 
-@router.post("/enrolments")
-def enrol_student(data: dict):
-    return facade.enrol_student(data["studentId"], data["classListingId"])
+@router.post("/enrolments", status_code=201)
+def enrol_student(body: EnrolBody, x_user_id: int = Header(...)):
+    try:
+        return facade.enrol_student(x_user_id, body.class_listing_id)
+    except ConflictError as e:
+        return JSONResponse(status_code=409, content={"error": e.message})
+    except ValidationError as e:
+        return JSONResponse(status_code=400, content={"error": e.message, "reason": e.reason})
+    except NotFoundError as e:
+        return JSONResponse(status_code=404, content={"error": str(e)})
 
 
 @router.delete("/enrolments/{enrolment_id}")
-def drop_class(enrolment_id: int):
-    return facade.drop_class(enrolment_id)
+def drop_class(enrolment_id: int, x_user_id: int = Header(...)):
+    try:
+        return facade.drop_class(x_user_id, enrolment_id)
+    except ForbiddenError as e:
+        return JSONResponse(status_code=403, content={"error": e.message})
+    except NotFoundError as e:
+        return JSONResponse(status_code=404, content={"error": str(e)})
+    except ValidationError as e:
+        return JSONResponse(status_code=400, content={"error": e.message, "reason": e.reason})
 
 
 @router.get("/schedule")
@@ -33,7 +64,12 @@ def get_schedule(x_user_id: int = Header(...)):
 
 @router.get("/progress")
 def get_academic_progress(x_user_id: int = Header(...)):
-    return facade.get_academic_progress(x_user_id)
+    try:
+        return facade.get_academic_progress(x_user_id)
+    except NotFoundError as e:
+        return JSONResponse(status_code=404, content={"error": str(e)})
+    except ValidationError as e:
+        return JSONResponse(status_code=400, content={"error": e.message})
 
 
 @router.get("/notifications")

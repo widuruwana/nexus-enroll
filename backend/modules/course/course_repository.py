@@ -7,20 +7,25 @@ table, matching shared/database.py. No separate join table.
 """
 
 import json
+import sqlite3
 from shared.database import get_db
+from shared.exceptions import ConflictError
 
 
 def insert_course(data: dict) -> dict:
-    with get_db() as conn:
-        cursor = conn.execute(
-            """INSERT INTO courses
-               (name, course_number, department, description, credits, prerequisite_ids)
-               VALUES (?, ?, ?, ?, ?, ?)""",
-            (data["name"], data["course_number"], data["department"],
-             data["description"], data["credits"],
-             json.dumps(data.get("prerequisite_ids", [])))
-        )
-        course_id = cursor.lastrowid
+    try:
+        with get_db() as conn:
+            cursor = conn.execute(
+                """INSERT INTO courses
+                   (name, course_number, department, description, credits, prerequisite_ids)
+                   VALUES (?, ?, ?, ?, ?, ?)""",
+                (data["name"], data["course_number"], data["department"],
+                 data["description"], data["credits"],
+                 json.dumps(data.get("prerequisite_ids", [])))
+            )
+            course_id = cursor.lastrowid
+    except sqlite3.IntegrityError:
+        raise ConflictError(f"Course number '{data['course_number']}' is already in use.")
 
     return fetch_course(course_id)
 
@@ -119,4 +124,3 @@ def fetch_course_names_by_ids(course_ids: list) -> dict:
         ).fetchall()
 
     return {row["id"]: row["name"] for row in rows}
-    

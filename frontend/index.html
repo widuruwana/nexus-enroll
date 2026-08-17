@@ -52,7 +52,7 @@
 
         <h3>Course Change Request</h3>
         <div>
-            <input type="text" id="change-course-id" placeholder="Course ID">
+            <input type="text" id="change-class-listing-id" placeholder="Class Listing ID">
             <input type="text" id="change-description" placeholder="New Description">
             <button id="change-request-btn">Submit Request</button>
         </div>
@@ -113,6 +113,7 @@
             <button id="report-enrolment-btn">Enrolment Report</button>
             <button id="report-workload-btn">Workload Report</button>
             <button id="report-popularity-btn">Popularity Report</button>
+            <input type="number" id="capacity-threshold" placeholder="Threshold (e.g. 0.9)" step="0.1" min="0" max="1" value="0.9">
             <button id="report-capacity-btn">Capacity Report</button>
         </div>
         <pre id="report-output"></pre>
