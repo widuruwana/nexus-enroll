@@ -3,75 +3,75 @@
    ========================================================================== */
 
 :root {
-    --primary: #4f46e5;
-    --primary-hover: #4338ca;
-    --primary-light: #e0e7ff;
-    --bg-main: #f8fafc;
-    --bg-card: #ffffff;
-    --text-dark: #0f172a;
-    --text-muted: #64748b;
-    --border-color: #e2e8f0;
-    --error-color: #ef4444;
-    --success-color: #10b981;
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
-    --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
-    --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
-    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-light: #e0e7ff;
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --error-color: #ef4444;
+  --success-color: #10b981;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: var(--font-sans);
-    margin: 0;
-    padding: 0;
-    background-color: var(--bg-main);
-    color: var(--text-dark);
-    line-height: 1.5;
-    min-height: 100vh;
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  line-height: 1.5;
+  min-height: 100vh;
 }
 
 [hidden] {
-    display: none !important;
+  display: none !important;
 }
 
 /* --------------------------------------------------------------------------
    LOGIN VIEW
    -------------------------------------------------------------------------- */
 #login-view {
-    max-width: 420px;
-    margin: 80px auto;
-    padding: 40px 32px;
-    background: var(--bg-card);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
-    border: 1px solid var(--border-color);
-    text-align: center;
+  max-width: 420px;
+  margin: 80px auto;
+  padding: 40px 32px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+  text-align: center;
 }
 
 #login-view h2 {
-    margin-top: 0;
-    margin-bottom: 24px;
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: var(--text-dark);
-    letter-spacing: -0.025em;
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: -0.025em;
 }
 
 #login-view input[type="email"] {
-    width: 100%;
-    margin-bottom: 16px;
+  width: 100%;
+  margin-bottom: 16px;
 }
 
 #login-view button {
-    width: 100%;
-    padding: 12px;
-    font-size: 1rem;
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -80,53 +80,53 @@ body {
 #student-view,
 #faculty-view,
 #admin-view {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 32px 24px 60px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 60px 24px;
 }
 
 #student-view > h2,
 #faculty-view > h2,
 #admin-view > h2 {
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--text-dark);
-    margin-top: 0;
-    margin-bottom: 32px;
-    padding-bottom: 16px;
-    border-bottom: 2px solid var(--border-color);
-    letter-spacing: -0.03em;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-top: 0;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border-color);
+  letter-spacing: -0.03em;
 }
 
 /* Section Cards Layout */
 #student-view > h3,
 #faculty-view > h3,
 #admin-view > h3 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--text-dark);
-    margin-top: 32px;
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-top: 32px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 #student-view > h3::before,
 #faculty-view > h3::before,
 #admin-view > h3::before {
-    content: "";
-    display: inline-block;
-    width: 4px;
-    height: 18px;
-    background-color: var(--primary);
-    border-radius: 4px;
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  background-color: var(--primary);
+  border-radius: 4px;
 }
 
 /* Grouping form sections cleanly */
 #student-view, #faculty-view, #admin-view {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Dynamic content placeholders */
@@ -137,13 +137,13 @@ body {
 #roster-list,
 #faculty-notifications-list,
 #admin-notifications-list {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: 20px;
-    margin-bottom: 24px;
-    box-shadow: var(--shadow-sm);
-    min-height: 60px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+  min-height: 60px;
 }
 
 /* --------------------------------------------------------------------------
@@ -151,136 +151,208 @@ body {
    -------------------------------------------------------------------------- */
 input[type="text"],
 input[type="email"] {
-    padding: 10px 14px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    font-size: 0.95rem;
-    font-family: inherit;
-    color: var(--text-dark);
-    background-color: #fff;
-    transition: all 0.2s ease;
-    margin-right: 8px;
-    margin-bottom: 12px;
-    outline: none;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text-dark);
+  background-color: #fff;
+  transition: all 0.2s ease;
+  margin-right: 8px;
+  margin-bottom: 12px;
+  outline: none;
 }
 
 input[type="text"]:focus,
 input[type="email"]:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px var(--primary-light);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
 }
 
 button {
-    padding: 10px 18px;
-    border: none;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    background-color: var(--primary);
-    color: #ffffff;
-    font-size: 0.95rem;
-    font-weight: 600;
-    font-family: inherit;
-    transition: all 0.2s ease;
-    box-shadow: var(--shadow-sm);
-    margin-bottom: 12px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 12px;
 }
 
 button:hover {
-    background-color: var(--primary-hover);
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-md);
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
 }
 
 button:active {
-    transform: translateY(0);
+  transform: translateY(0);
 }
 
 /* Report buttons toolbar */
 #admin-view button[id^="report-"] {
-    background-color: #ffffff;
-    color: var(--text-dark);
-    border: 1px solid var(--border-color);
-    margin-right: 8px;
+  background-color: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+  margin-right: 8px;
 }
 
 #admin-view button[id^="report-"]:hover {
-    background-color: var(--primary-light);
-    color: var(--primary);
-    border-color: var(--primary-light);
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border-color: var(--primary-light);
 }
 
 /* --------------------------------------------------------------------------
    DYNAMIC TABLES & REPORTS
    -------------------------------------------------------------------------- */
 table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    margin-top: 12px;
-    background: var(--bg-card);
-    border-radius: var(--radius-sm);
-    overflow: hidden;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 12px;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
 }
 
 th {
-    background-color: #f1f5f9;
-    color: var(--text-muted);
-    font-weight: 600;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--border-color);
+  background-color: #f1f5f9;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
 }
 
 td {
-    padding: 14px 16px;
-    color: var(--text-dark);
-    font-size: 0.95rem;
-    border-bottom: 1px solid var(--border-color);
+  padding: 14px 16px;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--border-color);
 }
 
 tr:last-child td {
-    border-bottom: none;
+  border-bottom: none;
 }
 
 tr:hover td {
-    background-color: #f8fafc;
+  background-color: #f8fafc;
 }
 
 /* Report Output styling */
 #report-output {
-    background-color: #0f172a;
-    color: #38bdf8;
-    padding: 20px;
-    border-radius: var(--radius-md);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.9rem;
-    overflow-x: auto;
-    margin-top: 12px;
-    margin-bottom: 24px;
-    box-shadow: var(--shadow-md);
-    min-height: 100px;
+  background-color: #0f172a;
+  color: #38bdf8;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9rem;
+  overflow-x: auto;
+  margin-top: 12px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-md);
+  min-height: 100px;
 }
 
 #report-output:empty::before {
-    content: "Select a report above to generate output...";
-    color: #64748b;
-    font-style: italic;
+  content: "Select a report above to generate output...";
+  color: #64748b;
+  font-style: italic;
 }
 
 /* --------------------------------------------------------------------------
    UTILITIES & MESSAGES
    -------------------------------------------------------------------------- */
 .error {
-    color: var(--error-color);
-    font-size: 0.875rem;
-    font-weight: 500;
-    margin-top: 8px;
+  color: var(--error-color);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 8px;
 }
 
 br {
-    display: block;
-    content: "";
-    margin-bottom: 8px;
+  display: block;
+  content: "";
+  margin-bottom: 8px;
+}
+
+/* Change Requests Section */
+.change-requests-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.change-request-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.cr-badge {
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.cr-body p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+
+.cr-details {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.cr-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cr-actions button {
+  flex: 1;
+  margin-bottom: 0;
+  padding: 8px;
+}
+
+.btn-approve {
+  background-color: var(--success-color);
+}
+
+.btn-reject {
+  background-color: transparent;
+  color: var(--error-color);
+  border: 1px solid var(--error-color);
+}
+
+.btn-reject:hover {
+  background-color: #fef2f2;
+}
+
+.empty-text {
+  color: var(--text-muted);
+  font-style: italic;
 }

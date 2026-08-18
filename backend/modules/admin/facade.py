@@ -19,7 +19,9 @@ from modules.course.logic import (
     delete_class_listing as remove_class_listing,
     create_program as save_program,
     update_program as modify_program,
-    approve_change_request as confirm_change_request
+    approve_change_request as confirm_change_request,
+    get_pending_change_requests as fetch_pending_change_requests,
+    reject_change_request as deny_change_request
 )
 from modules.enrolment.logic import enrol_override as force_enrol
 from modules.grading.logic import approve_grade as confirm_grade
@@ -89,8 +91,16 @@ def approve_grade(grade_id):
     return confirm_grade(grade_id)
 
 
+def get_pending_change_requests():
+    return fetch_pending_change_requests()
+
+
 def approve_change_request(request_id):
     return confirm_change_request(request_id)
+
+
+def reject_change_request(request_id):
+    return deny_change_request(request_id)
 
 
 def enrolment_report(department=None, semester=None):

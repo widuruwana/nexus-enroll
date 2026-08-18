@@ -142,6 +142,75 @@ async function loadAdminNotifications() {
     });
 }
 
+function renderChangeRequestCard(req) {
+    const card = document.createElement("div");
+    card.className = "change-request-card";
+
+    card.innerHTML = `
+        <div class="cr-header">
+            <strong>#REQ-${req.id}</strong>
+            <span class="cr-badge">${req.change_type}</span>
+        </div>
+        <div class="cr-body">
+            <p><strong>Faculty:</strong> ${req.faculty_id} | <strong>Class:</strong> ${req.class_listing_id}</p>
+            <p class="cr-details"></p>
+        </div>
+        <div class="cr-actions">
+            <button class="btn-approve">Approve</button>
+            <button class="btn-reject">Reject</button>
+        </div>
+    `;
+
+    card.querySelector(".cr-details").textContent = req.details;
+
+    card.querySelector(".btn-approve").onclick = () => handleApproveChangeRequest(req.id);
+    card.querySelector(".btn-reject").onclick = () => handleRejectChangeRequest(req.id);
+
+    return card;
+}
+
+async function loadPendingChangeRequests() {
+    const container = document.getElementById("pending-change-requests");
+    container.replaceChildren();
+
+    try {
+        const requests = await getPendingChangeRequests();
+
+        if (!requests || requests.length === 0) {
+            container.innerHTML = "<p class='empty-text'>No pending change requests.</p>";
+            return;
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "change-requests-grid";
+
+        requests.forEach(req => grid.appendChild(renderChangeRequestCard(req)));
+        container.appendChild(grid);
+    } catch (err) {
+        container.innerHTML = `<p class="error">Failed to load requests: ${err.message}</p>`;
+    }
+}
+
+async function handleApproveChangeRequest(requestId) {
+    try {
+        await approveChangeRequest(requestId);
+        alert("Change request approved!");
+        await loadPendingChangeRequests();
+    } catch (err) {
+        alert(`Approval failed: ${err.message}`);
+    }
+}
+
+async function handleRejectChangeRequest(requestId) {
+    try {
+        await rejectChangeRequest(requestId);
+        alert("Change request rejected!");
+        await loadPendingChangeRequests();
+    } catch (err) {
+        alert(`Rejection failed: ${err.message}`);
+    }
+}
+
 function initAdminView() {
     document.getElementById("create-user-btn").addEventListener("click", handleCreateUser);
     document.getElementById("deactivate-user-btn").addEventListener("click", handleDeactivateUser);
@@ -159,4 +228,5 @@ function initAdminView() {
     document.getElementById("report-capacity-btn").addEventListener("click", () => loadReport("capacity"));
 
     loadAdminNotifications();
+    loadPendingChangeRequests();
 }

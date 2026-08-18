@@ -203,6 +203,19 @@ async function deleteClassListing(classListingId) {
     });
 }
 
+async function getPendingChangeRequests() {
+    return request(`${BASE}/admin/change-requests/pending`, {
+        headers: getAuthHeaders()
+    });
+}
+
+async function rejectChangeRequest(requestId) {
+    return request(`${BASE}/admin/change-requests/${requestId}/reject`, {
+        method: "PUT",
+        headers: getAuthHeaders()
+    });
+}
+
 async function createProgram(programData) {
     return request(`${BASE}/admin/programs`, {
         method: "POST",
