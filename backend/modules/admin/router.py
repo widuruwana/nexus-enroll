@@ -68,6 +68,8 @@ def deactivate_user(user_id: int, x_user_role: Optional[str] = Header(None)):
         return {"message": "User deactivated."}
     except NotFoundError as e:
         return JSONResponse(status_code=404, content={"error": str(e)})
+    except ValidationError as e:
+        return JSONResponse(status_code=400, content={"error": e.message, "reason": e.reason})
 
 
 # ---------------------------------------------------------------------------
@@ -105,6 +107,8 @@ def delete_course(course_id: int, x_user_role: Optional[str] = Header(None)):
         facade.delete_course(course_id)
     except NotFoundError as e:
         return JSONResponse(status_code=404, content={"error": str(e)})
+    except ConflictError as e:
+        return JSONResponse(status_code=409, content={"error": e.message})
 
 
 # ---------------------------------------------------------------------------
@@ -143,6 +147,8 @@ def delete_class_listing(class_listing_id: int, x_user_role: Optional[str] = Hea
         facade.delete_class_listing(class_listing_id)
     except NotFoundError as e:
         return JSONResponse(status_code=404, content={"error": str(e)})
+    except ConflictError as e:
+        return JSONResponse(status_code=409, content={"error": e.message})
 
 
 # ---------------------------------------------------------------------------
@@ -187,6 +193,8 @@ def enrol_override(body: OverrideBody, x_user_id: int = Header(...),
         return facade.enrol_override(body.student_id, body.class_listing_id, x_user_id)
     except NotFoundError as e:
         return JSONResponse(status_code=404, content={"error": str(e)})
+    except ConflictError as e:
+        return JSONResponse(status_code=409, content={"error": e.message})
 
 
 # ---------------------------------------------------------------------------

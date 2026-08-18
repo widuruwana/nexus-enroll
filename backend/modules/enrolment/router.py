@@ -90,6 +90,8 @@ def enrol_override(
         return JSONResponse(status_code=201, content=result)
     except NotFoundError as e:
         return JSONResponse(status_code=404, content={"error": str(e)})
+    except ConflictError as e:
+        return JSONResponse(status_code=409, content={"error": e.message})
 
 
 @router.delete("/{enrolment_id}", status_code=200)

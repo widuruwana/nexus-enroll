@@ -68,7 +68,7 @@ def fetch_enrolments_for_class_listing(class_listing_id: int) -> list:
         rows = conn.execute(
             """
             SELECT e.id as enrolment_id, e.student_id, u.name, u.email,
-                   g.value as grade, g.state as grade_state
+                   g.id as grade_id, g.value as grade, g.state as grade_state
             FROM enrolments e
             JOIN users u ON e.student_id = u.id
             LEFT JOIN grades g ON e.id = g.enrolment_id

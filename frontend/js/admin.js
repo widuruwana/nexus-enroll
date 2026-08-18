@@ -10,7 +10,7 @@ async function handleCreateUser() {
         await createUser(userData);
         alert("User created!");
     } catch (err) {
-        alert("User creation failed.");
+        alert(`User creation failed: ${err.message}`);
     }
 }
 
@@ -20,7 +20,7 @@ async function handleDeactivateUser() {
         await deactivateUser(Number(userId));
         alert("User deactivated!");
     } catch (err) {
-        alert("Deactivation failed.");
+        alert(`Deactivation failed: ${err.message}`);
     }
 }
 
@@ -37,7 +37,7 @@ async function handleCreateCourse() {
         await createCourse(courseData);
         alert("Course created!");
     } catch (err) {
-        alert("Course creation failed.");
+        alert(`Course creation failed: ${err.message}`);
     }
 }
 
@@ -47,7 +47,34 @@ async function handleDeleteCourse() {
         await deleteCourse(Number(courseId));
         alert("Course deleted!");
     } catch (err) {
-        alert("Deletion failed.");
+        alert(`Deletion failed: ${err.message}`);
+    }
+}
+
+async function handleCreateClassListing() {
+    const listingData = {
+        course_id: Number(document.getElementById("listing-course-id").value),
+        instructor_id: Number(document.getElementById("listing-instructor-id").value),
+        semester: document.getElementById("listing-semester").value,
+        schedule: document.getElementById("listing-schedule").value,
+        room: document.getElementById("listing-room").value,
+        capacity: Number(document.getElementById("listing-capacity").value)
+    };
+    try {
+        await createClassListing(listingData);
+        alert("Class listing created!");
+    } catch (err) {
+        alert(`Class listing creation failed: ${err.message}`);
+    }
+}
+
+async function handleDeleteClassListing() {
+    const classListingId = document.getElementById("delete-listing-id").value;
+    try {
+        await deleteClassListing(Number(classListingId));
+        alert("Class listing deleted!");
+    } catch (err) {
+        alert(`Class listing deletion failed: ${err.message}`);
     }
 }
 
@@ -58,7 +85,7 @@ async function handleEnrolOverride() {
         await enrolOverride(Number(studentId), Number(classListingId));
         alert("Override enrolled!");
     } catch (err) {
-        alert("Override failed.");
+        alert(`Override failed: ${err.message}`);
     }
 }
 
@@ -68,7 +95,7 @@ async function handleApproveGrade() {
         await approveGrade(Number(gradeId));
         alert("Grade approved!");
     } catch (err) {
-        alert("Approval failed.");
+        alert(`Approval failed: ${err.message}`);
     }
 }
 
@@ -78,7 +105,7 @@ async function handleApproveChangeRequest() {
         await approveChangeRequest(Number(requestId));
         alert("Change request approved!");
     } catch (err) {
-        alert("Approval failed.");
+        alert(`Approval failed: ${err.message}`);
     }
 }
 
@@ -120,6 +147,8 @@ function initAdminView() {
     document.getElementById("deactivate-user-btn").addEventListener("click", handleDeactivateUser);
     document.getElementById("create-course-btn").addEventListener("click", handleCreateCourse);
     document.getElementById("delete-course-btn").addEventListener("click", handleDeleteCourse);
+    document.getElementById("create-listing-btn").addEventListener("click", handleCreateClassListing);
+    document.getElementById("delete-listing-btn").addEventListener("click", handleDeleteClassListing);
     document.getElementById("override-btn").addEventListener("click", handleEnrolOverride);
     document.getElementById("approve-grade-btn").addEventListener("click", handleApproveGrade);
     document.getElementById("approve-request-btn").addEventListener("click", handleApproveChangeRequest);

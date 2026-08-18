@@ -12,7 +12,8 @@ async function loadRoster(classListingId) {
             <input type="text" placeholder="Grade" id="grade-input-${student.enrolment_id}"
                 value="${alreadyGraded ? student.grade : ''}" ${alreadyGraded ? 'disabled' : ''}>
             <button onclick="handleSubmitGrade(${student.enrolment_id}, ${classListingId})"
-                ${alreadyGraded ? 'disabled' : ''}>Submit</button>`;
+                ${alreadyGraded ? 'disabled' : ''}>Submit</button>
+            ${alreadyGraded ? `<span> (Grade ID: ${student.grade_id}, Status: ${student.grade_state})</span>` : ''}`;
         container.appendChild(div);
     });
 }
@@ -26,7 +27,7 @@ async function handleSubmitGrade(enrolmentId, classListingId) {
         input.disabled = true;
         input.nextElementSibling.disabled = true;
     } catch (err) {
-        alert("Grade submission failed.");
+        alert(`Grade submission failed: ${err.message}`);
     }
 }
 
@@ -44,8 +45,9 @@ async function handleSubmitBatch(classListingId) {
     try {
         await submitBatchGrades(classListingId, grades);
         alert("Batch grades submitted!");
+        await loadRoster(classListingId);
     } catch (err) {
-        alert("Batch submission failed.");
+        alert(`Batch submission failed: ${err.message}`);
     }
 }
 

@@ -14,7 +14,7 @@ actually needs.
 """
 
 from shared.entities import Course, ClassListing
-from shared.exceptions import NotFoundError, InvalidStateTransitionError
+from shared.exceptions import NotFoundError, InvalidStateTransitionError, ConflictError
 
 from modules.course import course_repository
 from modules.course import class_listing_repository
@@ -84,6 +84,11 @@ def update_course(course_id: int, data: dict) -> dict:
 def delete_course(course_id: int) -> None:
     if course_repository.fetch_course(course_id) is None:
         raise NotFoundError("Course", course_id)
+    if class_listing_repository.fetch_class_listings_for_course(course_id):
+        raise ConflictError(
+            "Cannot delete a course that still has class listings. "
+            "Delete its listings first."
+        )
     course_repository.delete_course(course_id)
 
 
@@ -146,6 +151,13 @@ def update_class_listing(class_listing_id: int, data: dict) -> dict:
 def delete_class_listing(class_listing_id: int) -> None:
     if class_listing_repository.fetch_class_listing(class_listing_id) is None:
         raise NotFoundError("ClassListing", class_listing_id)
+
+    from modules.enrolment.repository import get_enrolments_for_class_listing
+    if get_enrolments_for_class_listing(class_listing_id):
+        raise ConflictError(
+            "Cannot delete a class listing that still has enrolment records "
+            "(including dropped ones). Remove them first."
+        )
     class_listing_repository.delete_class_listing(class_listing_id)
 
 

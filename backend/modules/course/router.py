@@ -80,6 +80,8 @@ def delete_course(id: int, x_user_role: Optional[str] = Header(None)):
         logic.delete_course(id)
     except NotFoundError as e:
         return JSONResponse(status_code=404, content={"error": str(e)})
+    except ConflictError as e:
+        return JSONResponse(status_code=409, content={"error": e.message})
 
 
 # ---------------------------------------------------------------------------
@@ -117,6 +119,8 @@ def delete_class_listing(id: int, x_user_role: Optional[str] = Header(None)):
         logic.delete_class_listing(id)
     except NotFoundError as e:
         return JSONResponse(status_code=404, content={"error": str(e)})
+    except ConflictError as e:
+        return JSONResponse(status_code=409, content={"error": e.message})
 
 
 # ---------------------------------------------------------------------------
