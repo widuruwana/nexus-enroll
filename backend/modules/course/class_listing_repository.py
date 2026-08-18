@@ -20,7 +20,11 @@ def insert_class_listing(data: dict) -> dict:
                  data["schedule"], data["room"], data["capacity"])
             )
             listing_id = cursor.lastrowid
-    except sqlite3.IntegrityError:
+    except sqlite3.IntegrityError as e:
+        if "FOREIGN KEY constraint failed" in str(e):
+            raise ConflictError(
+                "The given course_id or instructor_id does not refer to an existing record."
+            )
         raise ConflictError(
             "A class listing with this course, instructor, semester, "
             "schedule, and room already exists."

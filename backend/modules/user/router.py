@@ -77,6 +77,8 @@ def deactivate_user(user_id: int,
         return {"message": "User deactivated."}
     except NotFoundError:
         return JSONResponse(status_code=404, content={"error": "User not found."})
+    except ValidationError as e:
+        return JSONResponse(status_code=400, content={"error": e.message, "reason": e.reason})
 
 
 @router.post("/auth/login")

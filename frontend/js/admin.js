@@ -51,6 +51,33 @@ async function handleDeleteCourse() {
     }
 }
 
+async function handleCreateClassListing() {
+    const listingData = {
+        course_id: Number(document.getElementById("listing-course-id").value),
+        instructor_id: Number(document.getElementById("listing-instructor-id").value),
+        semester: document.getElementById("listing-semester").value,
+        schedule: document.getElementById("listing-schedule").value,
+        room: document.getElementById("listing-room").value,
+        capacity: Number(document.getElementById("listing-capacity").value)
+    };
+    try {
+        await createClassListing(listingData);
+        alert("Class listing created!");
+    } catch (err) {
+        alert(`Class listing creation failed: ${err.message}`);
+    }
+}
+
+async function handleDeleteClassListing() {
+    const classListingId = document.getElementById("delete-listing-id").value;
+    try {
+        await deleteClassListing(Number(classListingId));
+        alert("Class listing deleted!");
+    } catch (err) {
+        alert(`Class listing deletion failed: ${err.message}`);
+    }
+}
+
 async function handleEnrolOverride() {
     const studentId = document.getElementById("override-student-id").value;
     const classListingId = document.getElementById("override-class-id").value;
@@ -120,6 +147,8 @@ function initAdminView() {
     document.getElementById("deactivate-user-btn").addEventListener("click", handleDeactivateUser);
     document.getElementById("create-course-btn").addEventListener("click", handleCreateCourse);
     document.getElementById("delete-course-btn").addEventListener("click", handleDeleteCourse);
+    document.getElementById("create-listing-btn").addEventListener("click", handleCreateClassListing);
+    document.getElementById("delete-listing-btn").addEventListener("click", handleDeleteClassListing);
     document.getElementById("override-btn").addEventListener("click", handleEnrolOverride);
     document.getElementById("approve-grade-btn").addEventListener("click", handleApproveGrade);
     document.getElementById("approve-request-btn").addEventListener("click", handleApproveChangeRequest);

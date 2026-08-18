@@ -41,7 +41,9 @@ def update_user(user_id: int, data: dict) -> dict:
 
 
 def deactivate_user(user_id: int) -> None:
-    repository.fetch_user(user_id)
+    user = repository.fetch_user(user_id)
+    if not user["is_active"]:
+        raise ValidationError("already_deactivated", "This user is already deactivated.")
     repository.set_active(user_id, False)
 
 
