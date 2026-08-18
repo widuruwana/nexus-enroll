@@ -31,4 +31,4 @@ def submit_change_request(faculty_id, class_listing_id, change_type, details):
 
 
 def get_notifications(user_id):
-    return fetch_notifications(user_id)
+    return {"user_id": user_id, "notifications": fetch_notifications(user_id)}

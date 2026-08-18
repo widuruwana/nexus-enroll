@@ -42,6 +42,7 @@ async function handleDrop(enrolmentId) {
         await dropClass(enrolmentId);
         alert("Dropped successfully!");
         await loadSchedule();
+        await loadCourses();
     } catch (err) {
         alert(`Drop failed: ${err.message}`);
     }
@@ -63,16 +64,20 @@ async function loadSchedule() {
 }
 
 async function loadProgress() {
-    const data = await getAcademicProgress();
     const container = document.getElementById("progress-list");
-    container.innerHTML = `
-        <p>Program: ${data.program_name}</p>
-        <p>Credits: ${data.total_credits_completed} / ${data.total_credits_required}</p>
-        <h4>Completed</h4>
-        <ul>${data.completed_courses.map(c => `<li>${c.course_name} - ${c.grade}</li>`).join("")}</ul>
-        <h4>Remaining</h4>
-        <ul>${data.remaining_courses.map(c => `<li>${c.course_name}</li>`).join("")}</ul>
-    `;
+    try {
+        const data = await getAcademicProgress();
+        container.innerHTML = `
+            <p>Program: ${data.program_name}</p>
+            <p>Credits: ${data.total_credits_completed} / ${data.total_credits_required}</p>
+            <h4>Completed</h4>
+            <ul>${data.completed_courses.map(c => `<li>${c.course_name} - ${c.grade}</li>`).join("")}</ul>
+            <h4>Remaining</h4>
+            <ul>${data.remaining_courses.map(c => `<li>${c.course_name}</li>`).join("")}</ul>
+        `;
+    } catch (err) {
+        container.innerHTML = `<p>${err.message}</p>`;
+    }
 }
 
 async function loadStudentNotifications() {

@@ -46,4 +46,4 @@ def get_academic_progress(student_id):
 
 
 def get_notifications(user_id):
-    return fetch_notifications(user_id)
+    return {"user_id": user_id, "notifications": fetch_notifications(user_id)}
