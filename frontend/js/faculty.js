@@ -12,7 +12,8 @@ async function loadRoster(classListingId) {
             <input type="text" placeholder="Grade" id="grade-input-${student.enrolment_id}"
                 value="${alreadyGraded ? student.grade : ''}" ${alreadyGraded ? 'disabled' : ''}>
             <button onclick="handleSubmitGrade(${student.enrolment_id}, ${classListingId})"
-                ${alreadyGraded ? 'disabled' : ''}>Submit</button>`;
+                ${alreadyGraded ? 'disabled' : ''}>Submit</button>
+            ${alreadyGraded ? `<span> (Grade ID: ${student.grade_id}, Status: ${student.grade_state})</span>` : ''}`;
         container.appendChild(div);
     });
 }
