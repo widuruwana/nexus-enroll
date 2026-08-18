@@ -24,8 +24,10 @@ async function loadCourses(filters = {}) {
 
 async function handleEnrol(classListingId) {
     try {
-        await enrolStudent(classListingId);
-        alert("Enrolled successfully!");
+        const enrolment = await enrolStudent(classListingId);
+        alert(enrolment.status === "waitlisted"
+            ? "Class is full — added to the waitlist."
+            : "Enrolled successfully!");
         await loadSchedule();
         await loadCourses();
     } catch (err) {

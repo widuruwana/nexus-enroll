@@ -193,6 +193,8 @@ def enrol_override(body: OverrideBody, x_user_id: int = Header(...),
         return facade.enrol_override(body.student_id, body.class_listing_id, x_user_id)
     except NotFoundError as e:
         return JSONResponse(status_code=404, content={"error": str(e)})
+    except ConflictError as e:
+        return JSONResponse(status_code=409, content={"error": e.message})
 
 
 # ---------------------------------------------------------------------------

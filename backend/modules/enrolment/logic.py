@@ -154,23 +154,42 @@ def drop(enrolment_id: int) -> dict:
 def enrol_override(student_id: int, class_listing_id: int, admin_id: int) -> dict:
     """
     Admin force-adds a student into a ClassListing.
-    Skips the full validation strategy chain.
-    Increments enrolled_count even if the class is over capacity.
-    Does NOT trigger waitlist promotion.
-    Does NOT publish enrolment.dropped.
+    Skips the full validation strategy chain (prerequisites, time conflicts,
+    capacity). Increments enrolled_count even if the class is over capacity.
+    Does NOT trigger waitlist promotion. Does NOT publish enrolment.dropped.
+
+    If the student already has an active enrolment for this ClassListing,
+    promotes a waitlisted one to enrolled instead of inserting a duplicate
+    row, and rejects outright if already enrolled. Previously this always
+    inserted a new row with no check at all, so a student could end up with
+    two simultaneous active enrolments (e.g. one waitlisted, one enrolled)
+    for the same ClassListing.
     """
+    existing = repository.get_enrolment_for_student_and_listing(student_id, class_listing_id)
+    if existing and existing["status"] == "enrolled":
+        raise ConflictError("Student is already enrolled in this ClassListing.")
+
     with get_db() as conn:
-        timestamp = datetime.now().isoformat()
-        cursor = conn.execute(
-            """
-            INSERT INTO enrolments (student_id, class_listing_id, status, waitlist_position, timestamp)
-            VALUES (?, ?, 'enrolled', NULL, ?)
-            """,
-            (student_id, class_listing_id, timestamp)
-        )
+        if existing and existing["status"] == "waitlisted":
+            conn.execute(
+                "UPDATE enrolments SET status = 'enrolled', waitlist_position = NULL WHERE id = ?",
+                (existing["id"],)
+            )
+            enrolment_id = existing["id"]
+        else:
+            timestamp = datetime.now().isoformat()
+            cursor = conn.execute(
+                """
+                INSERT INTO enrolments (student_id, class_listing_id, status, waitlist_position, timestamp)
+                VALUES (?, ?, 'enrolled', NULL, ?)
+                """,
+                (student_id, class_listing_id, timestamp)
+            )
+            enrolment_id = cursor.lastrowid
+
         repository.increment_enrolled_count(class_listing_id, conn)
         conn.commit()
-        enrolment = repository.get_enrolment(cursor.lastrowid)
+        enrolment = repository.get_enrolment(enrolment_id)
 
     result = dict(enrolment)
     result["override"] = True
