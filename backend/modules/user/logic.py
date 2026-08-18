@@ -7,7 +7,7 @@ No SQL here — all data access goes through repository.py.
 """
 
 from shared.entities import Student
-from shared.exceptions import NotFoundError, ValidationError
+from shared.exceptions import NotFoundError, ValidationError, ForbiddenError
 
 from modules.user.factory import ConcreteUserFactory
 from modules.user import repository
@@ -49,6 +49,8 @@ def login(email: str) -> dict:
     user = repository.fetch_user_by_email(email)
     if user is None:
         raise NotFoundError("User", 0)
+    if not user["is_active"]:
+        raise ForbiddenError("This account has been deactivated.")
     return user
 
 

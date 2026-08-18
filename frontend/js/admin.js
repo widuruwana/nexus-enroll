@@ -10,7 +10,7 @@ async function handleCreateUser() {
         await createUser(userData);
         alert("User created!");
     } catch (err) {
-        alert("User creation failed.");
+        alert(`User creation failed: ${err.message}`);
     }
 }
 
@@ -20,7 +20,7 @@ async function handleDeactivateUser() {
         await deactivateUser(Number(userId));
         alert("User deactivated!");
     } catch (err) {
-        alert("Deactivation failed.");
+        alert(`Deactivation failed: ${err.message}`);
     }
 }
 
@@ -37,7 +37,7 @@ async function handleCreateCourse() {
         await createCourse(courseData);
         alert("Course created!");
     } catch (err) {
-        alert("Course creation failed.");
+        alert(`Course creation failed: ${err.message}`);
     }
 }
 
@@ -47,7 +47,7 @@ async function handleDeleteCourse() {
         await deleteCourse(Number(courseId));
         alert("Course deleted!");
     } catch (err) {
-        alert("Deletion failed.");
+        alert(`Deletion failed: ${err.message}`);
     }
 }
 
@@ -58,7 +58,7 @@ async function handleEnrolOverride() {
         await enrolOverride(Number(studentId), Number(classListingId));
         alert("Override enrolled!");
     } catch (err) {
-        alert("Override failed.");
+        alert(`Override failed: ${err.message}`);
     }
 }
 
@@ -68,7 +68,7 @@ async function handleApproveGrade() {
         await approveGrade(Number(gradeId));
         alert("Grade approved!");
     } catch (err) {
-        alert("Approval failed.");
+        alert(`Approval failed: ${err.message}`);
     }
 }
 
@@ -78,7 +78,7 @@ async function handleApproveChangeRequest() {
         await approveChangeRequest(Number(requestId));
         alert("Change request approved!");
     } catch (err) {
-        alert("Approval failed.");
+        alert(`Approval failed: ${err.message}`);
     }
 }
 

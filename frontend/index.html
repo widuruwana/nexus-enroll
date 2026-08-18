@@ -81,7 +81,10 @@
         <h3>Course Management</h3>
         <div>
             <input type="text" id="course-name" placeholder="Course Name">
+            <input type="text" id="course-number" placeholder="Course Number (e.g. CS101)">
             <input type="text" id="course-department" placeholder="Department">
+            <input type="text" id="course-description" placeholder="Description">
+            <input type="number" id="course-credits" placeholder="Credits" value="3">
             <button id="create-course-btn">Create Course</button>
         </div>
         <br>
@@ -154,7 +157,7 @@
                 }
 
             } catch (err) {
-                document.getElementById("login-error").textContent = "Something went wrong. Try again.";
+                document.getElementById("login-error").textContent = err.message;
             }
         });
     </script>

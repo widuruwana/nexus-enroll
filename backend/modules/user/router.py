@@ -11,7 +11,7 @@ from typing import Optional
 
 from modules.user import logic
 from modules.user.models import UserCreate, UserUpdate, LoginRequest
-from shared.exceptions import NotFoundError, ConflictError, ValidationError
+from shared.exceptions import NotFoundError, ConflictError, ValidationError, ForbiddenError
 from fastapi.responses import JSONResponse
 
 router = APIRouter()
@@ -92,6 +92,8 @@ def login(body: LoginRequest):
             status_code=404,
             content={"error": f"No account found with email {body.email}."}
         )
+    except ForbiddenError as e:
+        return JSONResponse(status_code=403, content={"error": e.message})
 
 
 @router.get("/{user_id}/progress")
