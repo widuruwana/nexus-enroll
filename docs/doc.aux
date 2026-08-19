@@ -1,0 +1,64 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{4}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Architectural Design}{4}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Chosen Architecture: 3-Tier}{4}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Justification}{4}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.1}Scalability}{4}{subsubsection.2.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.2}Maintainability}{5}{subsubsection.2.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.3}Ability to Integrate Future Services}{5}{subsubsection.2.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.4}Why Not Microservices or SOA}{5}{subsubsection.2.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Architecture Diagram}{6}{subsection.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces 3-Tier architecture of NexusEnroll, showing the presentation tier, the five domain modules and three facade modules within the business tier, and the data tier beneath.}}{6}{figure.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Core Modules}{7}{section.3}\protected@file@percent }
+\newlabel{sec:coremodules}{{3}{7}{Core Modules}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Domain Modules}{7}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Facade Modules}{7}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}UML Diagrams}{8}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}UML Diagrams}{8}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Class Diagrams}{8}{subsection.5.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Class diagram of the core domain entities: User and its Student, Faculty, and Admin subtypes, Program, Course, ClassListing, Enrolment, and Grade, with their attributes and relationships.}}{9}{figure.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Class diagram of the business logic tier's design pattern structures: Factory Method (UserFactory, ConcreteUserFactory), Facade (StudentFacade), Strategy (ValidationStrategy and its three concrete checks), Observer (NotificationObserver), and State (GradeState, PendingState, SubmittedState).}}{10}{figure.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Sequence Diagram: Enrolment}{10}{subsection.5.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Sequence diagram for a student enrolling in a ClassListing, showing the Strategy pattern validation chain and the Observer pattern event publication.}}{10}{figure.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Activity Diagrams}{11}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.1}Student Activities}{11}{subsubsection.5.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Browsing the course catalogue with keyword and filter search.}}{11}{figure.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Enrolling in a ClassListing, including the validation outcome branch.}}{11}{figure.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Retrieving a student's current schedule.}}{12}{figure.7}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Computing and returning a student's academic progress against their program.}}{13}{figure.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.2}Faculty Activities}{13}{subsubsection.5.3.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Retrieving the class roster for a ClassListing.}}{13}{figure.9}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Submitting a grade, or a batch of grades, with per-entry validation so one invalid entry does not block the rest.}}{14}{figure.10}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Submitting a course change request for administrator review.}}{14}{figure.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.3}Admin Activities}{15}{subsubsection.5.3.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Creating a new user account.}}{15}{figure.12}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Deactivating a user account.}}{15}{figure.13}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Reviewing a pending grade or change request, branching into an Approved or Rejected outcome.}}{16}{figure.14}\protected@file@percent }
+\newlabel{fig:gradeapproval}{{14}{16}{Reviewing a pending grade or change request, branching into an Approved or Rejected outcome}{figure.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Generating one of the four administrator reports.}}{16}{figure.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}State Diagram: Grade and Course Change Request Lifecycle}{17}{subsection.5.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces State diagrams for the Grade lifecycle (Pending to Submitted) and the Course Change Request lifecycle (Pending to Approved or Rejected). The diagram's right hand state machine is labelled Submitted for consistency with the Grade diagram beside it; in the implementation and throughout this report the equivalent Course Change Request state is named Approved, with Rejected as the second terminal outcome shown separately in Figure~\ref {fig:gradeapproval}.}}{17}{figure.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Design Patterns}{17}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Observer}{17}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}State}{18}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Strategy}{19}{subsection.6.3}\protected@file@percent }
+\newlabel{sec:strategy}{{6.3}{19}{Strategy}{subsection.6.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Factory Method}{20}{subsection.6.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Facade}{21}{subsection.6.5}\protected@file@percent }
+\newlabel{sec:facade}{{6.5}{21}{Facade}{subsection.6.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Software Design Principles}{21}{section.7}\protected@file@percent }
+\newlabel{sec:principles}{{7}{21}{Software Design Principles}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Encapsulation}{22}{subsection.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Programming to an Interface}{22}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Composition over Inheritance}{22}{subsection.7.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Single Responsibility Principle}{22}{subsection.7.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Open Closed Principle}{22}{subsection.7.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.6}Liskov Substitution Principle}{22}{subsection.7.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.7}Interface Segregation Principle}{22}{subsection.7.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.8}Dependency Inversion Principle}{23}{subsection.7.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Testing and Implementation Quality}{23}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{23}{section.9}\protected@file@percent }
+\gdef \@abspage@last{23}
