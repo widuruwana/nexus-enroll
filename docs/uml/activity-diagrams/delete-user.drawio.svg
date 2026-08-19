@@ -1,0 +1,102 @@
+<svg host="65bd71144e" xmlns="http://www.w3.org/2000/svg" style="background: transparent; background-color: transparent;" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="161px" height="321px" viewBox="-0.5 -0.5 161 321" content="&lt;mxfile&gt;&lt;diagram id=&quot;8YyK5S9zyGcaFnylaIhs&quot; name=&quot;Page-1&quot;&gt;7VfJbtswEP0aH1NosRTn6CVucygQ1CjaHhmJloTQokrRsd2v73CnJKcxUtcFml5szgzXN++Ro1E83+zfM9SUH2mOySgK8v0oXoyiKE0T+BWOg3LEQagcBaty5fIcq+oH1s5Ae7dVjttOR04p4VXTdWa0rnHGOz7EGN11u60p6a7aoAIPHKsMkaH3S5XzUnknSeD8H3BVlGblMNCRDTKdtaMtUU53niu+HcVzRilXrc1+jonAzuCixi2fidqNMVzzUwZEasATIlt9Nr0vfjCHhQGAKxizdUXInBLKINByRh+xtmYl3xBwhtDUE2LG8f7ZTYX2qEARTDeYswN02Rs6aH5oehiwdg7rWLtKD2bjQzq7hZ3YAQANjcFxPOIBHnMkOwCDMcfQmN7fya3ATqLgc4sZ/N0tBqh5iCBSFTW0Mzg+FmgJcCpg01QHOG3Ay+i2znFuBj20lGw5nrJM8196nRWAmaO2lCOEsSsrjlcNykR4B7o7TzKicdBJxmSYjDA9ko3xGbIxPoGddT4VigaLNhjQnLUcMW58Na0Fc6HXshLLSKRkD8+GqEZ10uVyP1EPlHO6gQBBD5jMUPZYyKwZUejVlDbMzeBEgfPBtdLLAhyNblmGO+KE3RbYcPx4ro4lg2GCePXUXfFYNvR097SCvXgi7KQ9nPTyqTaqB/k3TG+e8OaFidTxBhNJbtgjnkSXZECXJcpQLlT7CWcYsGgFnKWTsRL3W5GupcYltJu+be3GQ+0ml9Nu1H1Ar1+p3Ti9mHavB3RZYe5e2GkGcAAktAZjxRHfSilT+FkiAtVJlBIu0tegukOy9PtW1FKzNa351RptKgIbmopSjNa0VZKbyRoQ4q1kkogGzV75QX38Sl8DUzkz8E+FpGqv9BwiVlOrXbMstAr1n/TL4QSAEF5Z7FnLAJNIaMCzEG1RASUCoAQgfqlvaPsakr5qmshNo7JiIy6gcLYBUyqCQ0lRREJpQqHbqJ5CsZBA1cuVlCLkF5Ui6u1A3YOnnNGG7PGc2BJBbdtT1plmmoPzp2OHk5anN8aF9JV5NAYKsf7CW78PvjRtBnxnlxe634BAivagLsV8w7a38qRZ+xJP2uSEJ81+LHmQK+57zP/Vp9QZQOp/P8Xh5T6gbv6VZx+wZoevYrl3iTG/2dXBWOw71sFY+4p7w8D6ZmaEthskDDPmdSVGMiwxri9XYvS/D/rkObnG6E/UL1bOV2MYGfwn558n5/WQnJO/Rk6b+d8lZ5Sci5wj/cB73d3THt/+BA==&lt;/diagram&gt;&lt;/mxfile&gt;">
+    <defs/>
+    <g>
+        <g>
+            <ellipse cx="80" cy="15" rx="15" ry="15" fill="#000000" stroke="#000000" pointer-events="all" style="fill: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+        </g>
+        <g>
+            <rect x="0" y="60" width="160" height="40" rx="5" ry="5" fill="#ffffff" stroke="#000000" pointer-events="all" style="fill: light-dark(#ffffff, var(--ge-dark-color, #121212)); stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+        </g>
+        <g>
+            <g transform="translate(-0.5 -0.5)">
+                <switch>
+                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe flex-start; justify-content: unsafe center; width: 158px; height: 1px; padding-top: 67px; margin-left: 1px;">
+                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                <div style="display: inline-block; font-size: 12px; font-family: &quot;Helvetica&quot;; color: light-dark(#000000, #ffffff); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                    Call delete API with User ID
+                                </div>
+                            </div>
+                        </div>
+                    </foreignObject>
+                    <text x="80" y="79" fill="light-dark(#000000, #ffffff)" font-family="&quot;Helvetica&quot;" font-size="12px" text-anchor="middle">
+                        Call delete API with User...
+                    </text>
+                </switch>
+            </g>
+        </g>
+        <g>
+            <path d="M 80 30 L 80 57.76" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="stroke" style="stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+            <path d="M 75.5 49.88 L 80 58.88 L 84.5 49.88" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="all" style="stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+        </g>
+        <g>
+            <rect x="0" y="140" width="160" height="40" rx="5" ry="5" fill="#ffffff" stroke="#000000" pointer-events="all" style="fill: light-dark(#ffffff, var(--ge-dark-color, #121212)); stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+        </g>
+        <g>
+            <g transform="translate(-0.5 -0.5)">
+                <switch>
+                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe flex-start; justify-content: unsafe center; width: 158px; height: 1px; padding-top: 147px; margin-left: 1px;">
+                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                <div style="display: inline-block; font-size: 12px; font-family: &quot;Helvetica&quot;; color: light-dark(#000000, #ffffff); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                    Facade Receives the API Call
+                                </div>
+                            </div>
+                        </div>
+                    </foreignObject>
+                    <text x="80" y="159" fill="light-dark(#000000, #ffffff)" font-family="&quot;Helvetica&quot;" font-size="12px" text-anchor="middle">
+                        Facade Receives the API Ca...
+                    </text>
+                </switch>
+            </g>
+        </g>
+        <g>
+            <path d="M 80 100 L 80 137.76" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="stroke" style="stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+            <path d="M 75.5 129.88 L 80 138.88 L 84.5 129.88" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="all" style="stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+        </g>
+        <g>
+            <rect x="0" y="220" width="160" height="40" rx="5" ry="5" fill="#ffffff" stroke="#000000" pointer-events="all" style="fill: light-dark(#ffffff, var(--ge-dark-color, #121212)); stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+        </g>
+        <g>
+            <g transform="translate(-0.5 -0.5)">
+                <switch>
+                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe flex-start; justify-content: unsafe center; width: 158px; height: 1px; padding-top: 227px; margin-left: 1px;">
+                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                <div style="display: inline-block; font-size: 12px; font-family: &quot;Helvetica&quot;; color: light-dark(#000000, #ffffff); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                    Set User Activation Status to False
+                                    <span style="font-family: monospace; font-size: 0px; text-align: start; white-space: nowrap;">
+                                        %3CmxGraphModel%3E%3Croot%3E%3CmxCell%20id%3D%220%22%2F%3E%3CmxCell%20id%3D%221%22%20parent%3D%220%22%2F%3E%3CmxCell%20id%3D%222%22%20value%3D%22%22%20style%3D%22ellipse%3Bhtml%3D1%3Bshape%3DendState%3BfillColor%3DstrokeColor%3B%22%20vertex%3D%221%22%20parent%3D%221%22%3E%3CmxGeometry%20x%3D%22305%22%20y%3D%22640%22%20width%3D%2230%22%20height%3D%2230%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3C%2Froot%3E%3C%2FmxGraphModel%3E
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </foreignObject>
+                    <text x="80" y="239" fill="light-dark(#000000, #ffffff)" font-family="&quot;Helvetica&quot;" font-size="12px" text-anchor="middle">
+                        Set User Activation Status...
+                    </text>
+                </switch>
+            </g>
+        </g>
+        <g>
+            <ellipse cx="80" cy="305" rx="11" ry="11" fill="#000000" stroke="#000000" pointer-events="all" style="fill: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+            <ellipse cx="80" cy="305" rx="15" ry="15" fill="none" stroke="#000000" pointer-events="all" style="stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+        </g>
+        <g>
+            <path d="M 80 180 L 80 217.76" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="stroke" style="stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+            <path d="M 75.5 209.88 L 80 218.88 L 84.5 209.88" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="all" style="stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+        </g>
+        <g>
+            <path d="M 80 260 L 80 287.76" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="stroke" style="stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+            <path d="M 75.5 279.88 L 80 288.88 L 84.5 279.88" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="all" style="stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+        </g>
+    </g>
+    <switch>
+        <g requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"/>
+        <a transform="translate(0,-5)" xlink:href="https://www.drawio.com/doc/faq/svg-export-text-problems" target="_blank">
+            <text text-anchor="middle" font-size="10px" x="50%" y="100%">
+                Text is not SVG - cannot display
+            </text>
+        </a>
+    </switch>
+</svg>
