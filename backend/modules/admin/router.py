@@ -201,6 +201,14 @@ def enrol_override(body: OverrideBody, x_user_id: int = Header(...),
 # Approvals
 # ---------------------------------------------------------------------------
 
+@router.get("/grades/pending")
+def get_pending_grades(x_user_role: Optional[str] = Header(None)):
+    denied = _admin_required(x_user_role)
+    if denied:
+        return denied
+    return facade.get_pending_grades()
+
+
 @router.put("/grades/{grade_id}/approve")
 def approve_grade(grade_id: int, x_user_role: Optional[str] = Header(None)):
     denied = _admin_required(x_user_role)

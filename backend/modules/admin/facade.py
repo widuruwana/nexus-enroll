@@ -24,7 +24,10 @@ from modules.course.logic import (
     reject_change_request as deny_change_request
 )
 from modules.enrolment.logic import enrol_override as force_enrol
-from modules.grading.logic import approve_grade as confirm_grade
+from modules.grading.logic import (
+    approve_grade as confirm_grade,
+    get_pending_grades as fetch_pending_grades
+)
 from modules.course.reporting import (
     enrolment_report as fetch_enrolment_report,
     workload_report as fetch_workload_report,
@@ -89,6 +92,10 @@ def enrol_override(student_id, class_listing_id, admin_id):
 
 def approve_grade(grade_id):
     return confirm_grade(grade_id)
+
+
+def get_pending_grades():
+    return fetch_pending_grades()
 
 
 def get_pending_change_requests():

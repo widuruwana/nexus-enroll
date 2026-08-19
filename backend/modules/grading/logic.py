@@ -16,6 +16,7 @@ from modules.grading.repository import (
     fetch_enrolment,
     update_grade_state,
     fetch_enrolments_for_class_listing,
+    fetch_pending_grades,
 )
 from modules.grading.states import PendingState, SubmittedState
 from shared.exceptions import ValidationError, ConflictError, NotFoundError
@@ -95,6 +96,10 @@ def approve_grade(grade_id: int) -> dict:
     })
 
     return fetch_grade(grade_id)
+
+
+def get_pending_grades() -> list:
+    return fetch_pending_grades()
 
 
 def submit_batch_grades(class_listing_id: int, grades_list: list) -> dict:
