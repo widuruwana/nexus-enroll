@@ -32,10 +32,17 @@ def fetch_change_request(request_id: int) -> dict | None:
     return dict(row) if row else None
 
 
+def fetch_pending_change_requests() -> list[dict]:
+    with get_db() as conn:
+        rows = conn.execute(
+            "SELECT * FROM course_change_requests WHERE status = 'Pending'"
+        ).fetchall()
+    return [dict(row) for row in rows]
+
+
 def update_change_request_status(request_id: int, status: str, approved_at) -> None:
     with get_db() as conn:
         conn.execute(
             "UPDATE course_change_requests SET status = ?, approved_at = ? WHERE id = ?",
             (status, approved_at, request_id)
         )
-        

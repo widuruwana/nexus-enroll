@@ -201,6 +201,14 @@ def enrol_override(body: OverrideBody, x_user_id: int = Header(...),
 # Approvals
 # ---------------------------------------------------------------------------
 
+@router.get("/grades/pending")
+def get_pending_grades(x_user_role: Optional[str] = Header(None)):
+    denied = _admin_required(x_user_role)
+    if denied:
+        return denied
+    return facade.get_pending_grades()
+
+
 @router.put("/grades/{grade_id}/approve")
 def approve_grade(grade_id: int, x_user_role: Optional[str] = Header(None)):
     denied = _admin_required(x_user_role)
@@ -214,6 +222,18 @@ def approve_grade(grade_id: int, x_user_role: Optional[str] = Header(None)):
         return JSONResponse(status_code=400, content={"error": str(e)})
 
 
+# ---------------------------------------------------------------------------
+# Approvals & Change Requests
+# ---------------------------------------------------------------------------
+
+@router.get("/change-requests/pending")
+def get_pending_change_requests(x_user_role: Optional[str] = Header(None)):
+    denied = _admin_required(x_user_role)
+    if denied:
+        return denied
+    return facade.get_pending_change_requests()
+
+
 @router.put("/change-requests/{request_id}/approve")
 def approve_change_request(request_id: int, x_user_role: Optional[str] = Header(None)):
     denied = _admin_required(x_user_role)
@@ -221,6 +241,19 @@ def approve_change_request(request_id: int, x_user_role: Optional[str] = Header(
         return denied
     try:
         return facade.approve_change_request(request_id)
+    except NotFoundError as e:
+        return JSONResponse(status_code=404, content={"error": str(e)})
+    except InvalidStateTransitionError as e:
+        return JSONResponse(status_code=400, content={"error": str(e)})
+
+
+@router.put("/change-requests/{request_id}/reject")
+def reject_change_request(request_id: int, x_user_role: Optional[str] = Header(None)):
+    denied = _admin_required(x_user_role)
+    if denied:
+        return denied
+    try:
+        return facade.reject_change_request(request_id)
     except NotFoundError as e:
         return JSONResponse(status_code=404, content={"error": str(e)})
     except InvalidStateTransitionError as e:

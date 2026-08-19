@@ -59,6 +59,32 @@ def fetch_enrolment(enrolment_id: int) -> dict | None:
         return dict(row) if row else None
 
 
+def fetch_pending_grades() -> list:
+    """
+    Returns all grades in the Pending state, joined with the student's
+    name and the course/class-listing they belong to. Used by the admin
+    approvals UI so grade ids don't have to be looked up manually
+    (e.g. via the faculty roster) before approving one.
+    """
+    with get_db() as conn:
+        rows = conn.execute(
+            """
+            SELECT g.id as grade_id, g.value, g.state, g.submitted_at,
+                   e.id as enrolment_id, u.name as student_name,
+                   c.name as course_name, c.course_number,
+                   cl.id as class_listing_id, cl.semester
+            FROM grades g
+            JOIN enrolments e ON g.enrolment_id = e.id
+            JOIN users u ON e.student_id = u.id
+            JOIN class_listings cl ON e.class_listing_id = cl.id
+            JOIN courses c ON cl.course_id = c.id
+            WHERE g.state = 'Pending'
+            ORDER BY g.submitted_at ASC
+            """
+        ).fetchall()
+        return [dict(row) for row in rows]
+
+
 def fetch_enrolments_for_class_listing(class_listing_id: int) -> list:
     """
     Returns enrolled students for a ClassListing joined with their grade,

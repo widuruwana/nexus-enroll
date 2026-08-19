@@ -134,7 +134,7 @@ def init_db() -> None:
                 class_listing_id  INTEGER NOT NULL REFERENCES class_listings(id),
                 change_type       TEXT    NOT NULL CHECK(change_type IN ('description', 'prerequisites', 'capacity')),
                 details           TEXT    NOT NULL,
-                status            TEXT    NOT NULL DEFAULT 'Pending' CHECK(status IN ('Pending', 'Approved')),
+                status            TEXT    NOT NULL DEFAULT 'Pending' CHECK(status IN ('Pending', 'Approved', 'Rejected')),
                 created_at        TEXT    NOT NULL,
                 approved_at       TEXT
             )

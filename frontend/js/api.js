@@ -1,5 +1,27 @@
 const BASE = "http://localhost:8000";
 
+// Non-blocking toast notifications, replacing alert() across the app.
+// type is "success" (default) or "error".
+function showToast(message, type = "success") {
+    const container = document.getElementById("toast-container");
+    if (!container) {
+        // Fallback for any view that hasn't been updated to include
+        // the toast container yet.
+        alert(message);
+        return;
+    }
+    const toast = document.createElement("div");
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 4000);
+}
+
+function logout() {
+    sessionStorage.removeItem("user");
+    window.location.reload();
+}
+
 function getAuthHeaders() {
     const user = JSON.parse(sessionStorage.getItem("user") || "{}");
     return {
@@ -203,6 +225,19 @@ async function deleteClassListing(classListingId) {
     });
 }
 
+async function getPendingChangeRequests() {
+    return request(`${BASE}/admin/change-requests/pending`, {
+        headers: getAuthHeaders()
+    });
+}
+
+async function rejectChangeRequest(requestId) {
+    return request(`${BASE}/admin/change-requests/${requestId}/reject`, {
+        method: "PUT",
+        headers: getAuthHeaders()
+    });
+}
+
 async function createProgram(programData) {
     return request(`${BASE}/admin/programs`, {
         method: "POST",
@@ -230,6 +265,12 @@ async function enrolOverride(studentId, classListingId) {
 async function approveGrade(gradeId) {
     return request(`${BASE}/admin/grades/${gradeId}/approve`, {
         method: "PUT",
+        headers: getAuthHeaders()
+    });
+}
+
+async function getPendingGrades() {
+    return request(`${BASE}/admin/grades/pending`, {
         headers: getAuthHeaders()
     });
 }

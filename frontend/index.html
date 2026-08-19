@@ -1,144 +1,242 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NexusEnroll</title>
     <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+  </head>
+  <body>
+
+    <div id="toast-container"></div>
+
+    <!-- APP HEADER (hidden until login) -->
+    <div id="app-header" hidden>
+      <div class="brand">NexusEnroll</div>
+      <div class="user-info">
+        <span class="user-name" id="header-user-name"></span>
+        <span class="user-role" id="header-user-role"></span>
+        <button id="logout-btn">Log out</button>
+      </div>
+    </div>
 
     <!-- LOGIN VIEW -->
     <div id="login-view">
-        <h2>NexusEnroll Login</h2>
-        <input type="email" id="login-email" placeholder="Email">
-        <button id="login-btn">Login</button>
-        <p id="login-error" class="error"></p>
+      <h2>NexusEnroll Login</h2>
+      <div class="form-group">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" placeholder="you@nexus.edu">
+      </div>
+      <button id="login-btn">Log in</button>
+      <p id="login-error" class="error"></p>
     </div>
 
     <!-- STUDENT VIEW -->
     <div id="student-view" hidden>
-        <h2>Student Dashboard</h2>
+      <h2>Student Dashboard</h2>
 
-        <h3>Browse Courses</h3>
-        <div>
-            <input type="text" id="search-department" placeholder="Department">
-            <input type="text" id="search-keyword" placeholder="Keyword">
-            <button id="search-btn">Search</button>
+      <h3>Browse Courses</h3>
+      <div class="form-section">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="search-department">Department</label>
+            <input type="text" id="search-department" placeholder="e.g. CS">
+          </div>
+          <div class="form-group">
+            <label for="search-keyword">Keyword</label>
+            <input type="text" id="search-keyword" placeholder="Search course name">
+          </div>
+          <button id="search-btn">Search</button>
         </div>
-        <div id="course-list"></div>
+      </div>
+      <div id="course-list"></div>
 
-        <h3>My Schedule</h3>
-        <div id="schedule-list"></div>
+      <h3>My Schedule</h3>
+      <div id="schedule-list"></div>
 
-        <h3>Academic Progress</h3>
-        <div id="progress-list"></div>
+      <h3>Academic Progress</h3>
+      <div id="progress-list"></div>
 
-        <h3>Notifications</h3>
-        <div id="student-notifications-list"></div>
+      <h3>Notifications</h3>
+      <div id="student-notifications-list"></div>
     </div>
 
     <!-- FACULTY VIEW -->
     <div id="faculty-view" hidden>
-        <h2>Faculty Dashboard</h2>
+      <h2>Faculty Dashboard</h2>
 
-        <h3>Roster</h3>
-        <div>
-            <input type="text" id="roster-class-id" placeholder="Class Listing ID">
-            <button id="load-roster-btn">Load Roster</button>
+      <h3>Roster</h3>
+      <div class="form-section">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="roster-class-id">Class Listing ID</label>
+            <input type="text" id="roster-class-id" placeholder="e.g. 1">
+          </div>
+          <button id="load-roster-btn">Load Roster</button>
         </div>
-        <div id="roster-list"></div>
-        <button id="submit-batch-btn">Submit All Grades</button>
+      </div>
+      <div id="roster-list"></div>
+      <button id="submit-batch-btn">Submit All Grades</button>
 
-        <h3>Course Change Request</h3>
-        <div>
-            <input type="text" id="change-class-listing-id" placeholder="Class Listing ID">
-            <input type="text" id="change-description" placeholder="New Description">
-            <button id="change-request-btn">Submit Request</button>
+      <h3>Course Change Request</h3>
+      <div class="form-section">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="change-class-listing-id">Class Listing ID</label>
+            <input type="text" id="change-class-listing-id" placeholder="e.g. 1">
+          </div>
+          <div class="form-group">
+            <label for="change-description">New Description</label>
+            <input type="text" id="change-description" placeholder="Describe the requested change">
+          </div>
+          <button id="change-request-btn">Submit Request</button>
         </div>
+      </div>
 
-        <h3>Notifications</h3>
-        <div id="faculty-notifications-list"></div>
+      <h3>Notifications</h3>
+      <div id="faculty-notifications-list"></div>
     </div>
 
     <!-- ADMIN VIEW -->
     <div id="admin-view" hidden>
-        <h2>Admin Dashboard</h2>
+      <h2>Admin Dashboard</h2>
 
-        <h3>User Management</h3>
-        <div>
-            <input type="text" id="user-name" placeholder="Name">
-            <input type="email" id="user-email" placeholder="Email">
-            <input type="text" id="user-role" placeholder="Role (student/faculty/admin)">
-            <button id="create-user-btn">Create User</button>
+      <h3>User Management</h3>
+      <div class="form-section">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="user-name">Name</label>
+            <input type="text" id="user-name" placeholder="Full name">
+          </div>
+          <div class="form-group">
+            <label for="user-email">Email</label>
+            <input type="email" id="user-email" placeholder="user@nexus.edu">
+          </div>
+          <div class="form-group">
+            <label for="user-role">Role</label>
+            <input type="text" id="user-role" placeholder="student / faculty / admin">
+          </div>
+          <button id="create-user-btn">Create User</button>
         </div>
-        <br>
-        <div>
-            <input type="text" id="deactivate-user-id" placeholder="User ID to deactivate">
-            <button id="deactivate-user-btn">Deactivate User</button>
+        <div class="form-row" style="margin-top: 14px;">
+          <div class="form-group">
+            <label for="deactivate-user-id">User ID to deactivate</label>
+            <input type="text" id="deactivate-user-id" placeholder="e.g. 5">
+          </div>
+          <button id="deactivate-user-btn">Deactivate User</button>
         </div>
+      </div>
 
-        <h3>Course Management</h3>
-        <div>
-            <input type="text" id="course-name" placeholder="Course Name">
-            <input type="text" id="course-number" placeholder="Course Number (e.g. CS101)">
-            <input type="text" id="course-department" placeholder="Department">
-            <input type="text" id="course-description" placeholder="Description">
+      <h3>Course Management</h3>
+      <div class="form-section">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="course-name">Course Name</label>
+            <input type="text" id="course-name" placeholder="e.g. Data Structures">
+          </div>
+          <div class="form-group">
+            <label for="course-number">Course Number</label>
+            <input type="text" id="course-number" placeholder="e.g. CS102">
+          </div>
+          <div class="form-group">
+            <label for="course-department">Department</label>
+            <input type="text" id="course-department" placeholder="e.g. CS">
+          </div>
+          <div class="form-group">
+            <label for="course-description">Description</label>
+            <input type="text" id="course-description" placeholder="Optional">
+          </div>
+          <div class="form-group">
+            <label for="course-credits">Credits</label>
             <input type="number" id="course-credits" placeholder="Credits" value="3">
-            <button id="create-course-btn">Create Course</button>
+          </div>
+          <button id="create-course-btn">Create Course</button>
         </div>
-        <br>
-        <div>
-            <input type="text" id="delete-course-id" placeholder="Course ID to delete">
-            <button id="delete-course-btn">Delete Course</button>
+        <div class="form-row" style="margin-top: 14px;">
+          <div class="form-group">
+            <label for="delete-course-id">Course ID to delete</label>
+            <input type="text" id="delete-course-id" placeholder="e.g. 6">
+          </div>
+          <button id="delete-course-btn">Delete Course</button>
         </div>
+      </div>
 
-        <h3>Class Listing Management</h3>
-        <div>
-            <input type="text" id="listing-course-id" placeholder="Course ID">
-            <input type="text" id="listing-instructor-id" placeholder="Instructor (faculty) ID">
-            <input type="text" id="listing-semester" placeholder="Semester (e.g. S1 2026)" value="S1 2026">
-            <input type="text" id="listing-schedule" placeholder="Schedule (e.g. Mon/Wed 9:00-10:30)">
-            <input type="text" id="listing-room" placeholder="Room">
+      <h3>Class Listing Management</h3>
+      <div class="form-section">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="listing-course-id">Course ID</label>
+            <input type="text" id="listing-course-id" placeholder="e.g. 1">
+          </div>
+          <div class="form-group">
+            <label for="listing-instructor-id">Instructor ID</label>
+            <input type="text" id="listing-instructor-id" placeholder="e.g. 1">
+          </div>
+          <div class="form-group">
+            <label for="listing-semester">Semester</label>
+            <input type="text" id="listing-semester" placeholder="e.g. S1 2026" value="S1 2026">
+          </div>
+          <div class="form-group">
+            <label for="listing-schedule">Schedule</label>
+            <input type="text" id="listing-schedule" placeholder="e.g. Mon/Wed 9:00-10:30">
+          </div>
+          <div class="form-group">
+            <label for="listing-room">Room</label>
+            <input type="text" id="listing-room" placeholder="e.g. 301">
+          </div>
+          <div class="form-group">
+            <label for="listing-capacity">Capacity</label>
             <input type="number" id="listing-capacity" placeholder="Capacity" value="30">
-            <button id="create-listing-btn">Create Class Listing</button>
+          </div>
+          <button id="create-listing-btn">Create Class Listing</button>
         </div>
-        <br>
-        <div>
-            <input type="text" id="delete-listing-id" placeholder="Class Listing ID to delete">
-            <button id="delete-listing-btn">Delete Class Listing</button>
+        <div class="form-row" style="margin-top: 14px;">
+          <div class="form-group">
+            <label for="delete-listing-id">Class Listing ID to delete</label>
+            <input type="text" id="delete-listing-id" placeholder="e.g. 3">
+          </div>
+          <button id="delete-listing-btn">Delete Class Listing</button>
         </div>
+      </div>
 
-        <h3>Enrolment Override</h3>
-        <div>
-            <input type="text" id="override-student-id" placeholder="Student ID">
-            <input type="text" id="override-class-id" placeholder="Class Listing ID">
-            <button id="override-btn">Force Enrol</button>
+      <h3>Enrolment Override</h3>
+      <div class="form-section">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="override-student-id">Student ID</label>
+            <input type="text" id="override-student-id" placeholder="e.g. 2">
+          </div>
+          <div class="form-group">
+            <label for="override-class-id">Class Listing ID</label>
+            <input type="text" id="override-class-id" placeholder="e.g. 4">
+          </div>
+          <button id="override-btn">Force Enrol</button>
         </div>
+      </div>
 
-        <h3>Approvals</h3>
-        <div>
-            <input type="text" id="approve-grade-id" placeholder="Grade ID">
-            <button id="approve-grade-btn">Approve Grade</button>
-        </div>
-        <br>
-        <div>
-            <input type="text" id="approve-request-id" placeholder="Change Request ID">
-            <button id="approve-request-btn">Approve Change Request</button>
-        </div>
+      <h3>Pending Grades</h3>
+      <div id="pending-grades"></div>
 
-        <h3>Reports</h3>
-        <div>
-            <button id="report-enrolment-btn">Enrolment Report</button>
-            <button id="report-workload-btn">Workload Report</button>
-            <button id="report-popularity-btn">Popularity Report</button>
-            <input type="number" id="capacity-threshold" placeholder="Threshold (e.g. 0.9)" step="0.1" min="0" max="1" value="0.9">
-            <button id="report-capacity-btn">Capacity Report</button>
-        </div>
-        <pre id="report-output"></pre>
+      <h3>Pending Change Requests</h3>
+      <div id="pending-change-requests"></div>
 
-        <h3>Notifications</h3>
-        <div id="admin-notifications-list"></div>
+      <h3>Reports</h3>
+      <div class="form-section">
+        <div class="form-row">
+          <button id="report-enrolment-btn">Enrolment Report</button>
+          <button id="report-workload-btn">Workload Report</button>
+          <button id="report-popularity-btn">Popularity Report</button>
+          <div class="form-group">
+            <label for="capacity-threshold">Capacity Threshold</label>
+            <input type="number" id="capacity-threshold" placeholder="e.g. 0.9" step="0.1" min="0" max="1" value="0.9">
+          </div>
+          <button id="report-capacity-btn">Capacity Report</button>
+        </div>
+      </div>
+      <div id="report-output-wrap"></div>
+
+      <h3>Notifications</h3>
+      <div id="admin-notifications-list"></div>
     </div>
 
     <script src="js/api.js"></script>
@@ -147,34 +245,43 @@
     <script src="js/admin.js"></script>
 
     <script>
-        document.getElementById("login-btn").addEventListener("click", async () => {
-            const email = document.getElementById("login-email").value;
+      function showAppHeader(user) {
+        document.getElementById("header-user-name").textContent = user.name || user.email;
+        document.getElementById("header-user-role").textContent = user.role;
+        document.getElementById("app-header").hidden = false;
+      }
 
-            try {
-                const user = await login(email);
+      document.getElementById("logout-btn").addEventListener("click", logout);
 
-                if (!user || !user.role) {
-                    document.getElementById("login-error").textContent = "Login failed. Check your email.";
-                    return;
-                }
+      document.getElementById("login-btn").addEventListener("click", async () => {
+          const email = document.getElementById("login-email").value;
 
-                sessionStorage.setItem("user", JSON.stringify(user));
-                document.getElementById("login-view").hidden = true;
+          try {
+            const user = await login(email);
 
-                if (user.role === "student") {
-                    document.getElementById("student-view").hidden = false;
-                    initStudentView();
-                } else if (user.role === "faculty") {
-                    document.getElementById("faculty-view").hidden = false;
-                    initFacultyView();
-                } else if (user.role === "admin") {
-                    document.getElementById("admin-view").hidden = false;
-                    initAdminView();
-                }
-
-            } catch (err) {
-                document.getElementById("login-error").textContent = err.message;
+            if (!user || !user.role) {
+              document.getElementById("login-error").textContent = "Login failed. Check your email.";
+              return;
             }
+
+            sessionStorage.setItem("user", JSON.stringify(user));
+            document.getElementById("login-view").hidden = true;
+            showAppHeader(user);
+
+            if (user.role === "student") {
+              document.getElementById("student-view").hidden = false;
+              initStudentView();
+            } else if (user.role === "faculty") {
+              document.getElementById("faculty-view").hidden = false;
+              initFacultyView();
+            } else if (user.role === "admin") {
+              document.getElementById("admin-view").hidden = false;
+              initAdminView();
+            }
+
+        } catch (err) {
+            document.getElementById("login-error").textContent = err.message;
+          }
         });
     </script>
 

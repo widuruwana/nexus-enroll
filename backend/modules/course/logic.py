@@ -200,7 +200,7 @@ def list_programs() -> list:
 # ---------------------------------------------------------------------------
 
 def submit_change_request(faculty_id: int, class_listing_id: int,
-                           change_type: str, details: str) -> dict:
+                          change_type: str, details: str) -> dict:
     data = {
         "faculty_id": faculty_id,
         "class_listing_id": class_listing_id,
@@ -208,6 +208,10 @@ def submit_change_request(faculty_id: int, class_listing_id: int,
         "details": details
     }
     return change_request_repository.insert_change_request(data)
+
+
+def get_pending_change_requests() -> list:
+    return change_request_repository.fetch_pending_change_requests()
 
 
 def approve_change_request(request_id: int) -> dict:
@@ -222,4 +226,17 @@ def approve_change_request(request_id: int) -> dict:
         request_id, request_obj.status, request_obj.approved_at
     )
     return change_request_repository.fetch_change_request(request_id)
-    
+
+
+def reject_change_request(request_id: int) -> dict:
+    req_data = change_request_repository.fetch_change_request(request_id)
+    if req_data is None:
+        raise NotFoundError("CourseChangeRequest", request_id)
+
+    request_obj = CourseChangeRequest(**req_data)
+    request_obj.reject()  # raises InvalidStateTransitionError if already Approved/Rejected
+
+    change_request_repository.update_change_request_status(
+        request_id, request_obj.status, request_obj.approved_at
+    )
+    return change_request_repository.fetch_change_request(request_id)

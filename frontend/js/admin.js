@@ -8,9 +8,9 @@ async function handleCreateUser() {
     };
     try {
         await createUser(userData);
-        alert("User created!");
+        showToast("User created!", "success");
     } catch (err) {
-        alert(`User creation failed: ${err.message}`);
+        showToast(`User creation failed: ${err.message}`, "error");
     }
 }
 
@@ -18,9 +18,9 @@ async function handleDeactivateUser() {
     const userId = document.getElementById("deactivate-user-id").value;
     try {
         await deactivateUser(Number(userId));
-        alert("User deactivated!");
+        showToast("User deactivated!", "success");
     } catch (err) {
-        alert(`Deactivation failed: ${err.message}`);
+        showToast(`Deactivation failed: ${err.message}`, "error");
     }
 }
 
@@ -35,9 +35,9 @@ async function handleCreateCourse() {
     };
     try {
         await createCourse(courseData);
-        alert("Course created!");
+        showToast("Course created!", "success");
     } catch (err) {
-        alert(`Course creation failed: ${err.message}`);
+        showToast(`Course creation failed: ${err.message}`, "error");
     }
 }
 
@@ -45,9 +45,9 @@ async function handleDeleteCourse() {
     const courseId = document.getElementById("delete-course-id").value;
     try {
         await deleteCourse(Number(courseId));
-        alert("Course deleted!");
+        showToast("Course deleted!", "success");
     } catch (err) {
-        alert(`Deletion failed: ${err.message}`);
+        showToast(`Deletion failed: ${err.message}`, "error");
     }
 }
 
@@ -62,9 +62,9 @@ async function handleCreateClassListing() {
     };
     try {
         await createClassListing(listingData);
-        alert("Class listing created!");
+        showToast("Class listing created!", "success");
     } catch (err) {
-        alert(`Class listing creation failed: ${err.message}`);
+        showToast(`Class listing creation failed: ${err.message}`, "error");
     }
 }
 
@@ -72,9 +72,9 @@ async function handleDeleteClassListing() {
     const classListingId = document.getElementById("delete-listing-id").value;
     try {
         await deleteClassListing(Number(classListingId));
-        alert("Class listing deleted!");
+        showToast("Class listing deleted!", "success");
     } catch (err) {
-        alert(`Class listing deletion failed: ${err.message}`);
+        showToast(`Class listing deletion failed: ${err.message}`, "error");
     }
 }
 
@@ -83,30 +83,110 @@ async function handleEnrolOverride() {
     const classListingId = document.getElementById("override-class-id").value;
     try {
         await enrolOverride(Number(studentId), Number(classListingId));
-        alert("Override enrolled!");
+        showToast("Override enrolled!", "success");
     } catch (err) {
-        alert(`Override failed: ${err.message}`);
+        showToast(`Override failed: ${err.message}`, "error");
     }
 }
 
-async function handleApproveGrade() {
-    const gradeId = document.getElementById("approve-grade-id").value;
+function renderPendingGradeRow(grade) {
+    const row = document.createElement("div");
+    row.className = "grade-row";
+
+    row.innerHTML = `
+        <div class="grade-info">
+            <span class="student-name">${grade.student_name}</span>
+            <span class="course-info">${grade.course_name} (${grade.course_number}) &middot; ${grade.semester}</span>
+        </div>
+        <span class="grade-value">${grade.value}</span>
+        <button>Approve</button>
+    `;
+
+    row.querySelector("button").onclick = () => handleApproveGrade(grade.grade_id);
+
+    return row;
+}
+
+async function loadPendingGrades() {
+    const container = document.getElementById("pending-grades");
+    container.replaceChildren();
+
     try {
-        await approveGrade(Number(gradeId));
-        alert("Grade approved!");
+        const grades = await getPendingGrades();
+
+        if (!grades || grades.length === 0) {
+            container.innerHTML = "<p class='empty-text'>No pending grades.</p>";
+            return;
+        }
+
+        const list = document.createElement("div");
+        list.className = "pending-grades-list";
+
+        grades.forEach(g => list.appendChild(renderPendingGradeRow(g)));
+        container.appendChild(list);
     } catch (err) {
-        alert(`Approval failed: ${err.message}`);
+        container.innerHTML = `<p class="error">Failed to load pending grades: ${err.message}</p>`;
     }
 }
 
-async function handleApproveChangeRequest() {
-    const requestId = document.getElementById("approve-request-id").value;
+async function handleApproveGrade(gradeId) {
     try {
-        await approveChangeRequest(Number(requestId));
-        alert("Change request approved!");
+        await approveGrade(gradeId);
+        showToast("Grade approved!", "success");
+        await loadPendingGrades();
     } catch (err) {
-        alert(`Approval failed: ${err.message}`);
+        showToast(`Approval failed: ${err.message}`, "error");
     }
+}
+
+// Renders an array of flat objects as a table. Falls back to a JSON
+// dump for anything that isn't a non-empty array of objects, so no
+// report shape is ever left unrenderable.
+function renderReportOutput(data) {
+    const container = document.getElementById("report-output-wrap");
+    container.innerHTML = "";
+
+    if (!Array.isArray(data) || data.length === 0 || typeof data[0] !== "object") {
+        const pre = document.createElement("pre");
+        pre.id = "report-output";
+        pre.textContent = JSON.stringify(data, null, 2);
+        container.appendChild(pre);
+        return;
+    }
+
+    const wrap = document.createElement("div");
+    wrap.className = "data-table-wrap";
+    const table = document.createElement("table");
+    const columns = Object.keys(data[0]);
+    // A column is numeric if every non-null value in it is a number -
+    // used to right-align the column and format its values consistently,
+    // instead of numbers sitting left-aligned with ragged decimal lengths.
+    const isNumericCol = c => data.every(row => row[c] === null || typeof row[c] === "number");
+
+    const thead = document.createElement("thead");
+    thead.innerHTML = `<tr>${columns.map(c =>
+        `<th${isNumericCol(c) ? ' class="num-cell"' : ''}>${c.replace(/_/g, " ")}</th>`
+    ).join("")}</tr>`;
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    data.forEach(row => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = columns.map(c => {
+            const value = row[c];
+            const numeric = isNumericCol(c);
+            let display = value === null || value === undefined ? "—" : value;
+            if (typeof value === "number" && !Number.isInteger(value)) {
+                display = value.toFixed(2);
+            }
+            return `<td${numeric ? ' class="num-cell"' : ''}>${display}</td>`;
+        }).join("");
+        tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+
+    wrap.appendChild(table);
+    container.appendChild(wrap);
 }
 
 async function loadReport(reportType) {
@@ -126,8 +206,7 @@ async function loadReport(reportType) {
         data = await getCapacityReport(threshold);
     }
 
-    const container = document.getElementById("report-output");
-    container.textContent = JSON.stringify(data, null, 2);
+    renderReportOutput(data);
 }
 
 async function loadAdminNotifications() {
@@ -135,11 +214,86 @@ async function loadAdminNotifications() {
     const container = document.getElementById("admin-notifications-list");
     container.innerHTML = "";
 
+    if (!data.notifications || data.notifications.length === 0) {
+        container.innerHTML = "<p class='empty-text'>No notifications yet.</p>";
+        return;
+    }
+
     data.notifications.forEach(n => {
         const div = document.createElement("div");
+        div.className = "notification-item";
         div.textContent = n.message;
         container.appendChild(div);
     });
+}
+
+function renderChangeRequestCard(req) {
+    const card = document.createElement("div");
+    card.className = "change-request-card";
+
+    card.innerHTML = `
+        <div class="cr-header">
+            <strong>#REQ-${req.id}</strong>
+            <span class="cr-badge">${req.change_type}</span>
+        </div>
+        <div class="cr-body">
+            <p><strong>Faculty:</strong> ${req.faculty_id} | <strong>Class:</strong> ${req.class_listing_id}</p>
+            <p class="cr-details"></p>
+        </div>
+        <div class="cr-actions">
+            <button class="btn-approve">Approve</button>
+            <button class="btn-reject">Reject</button>
+        </div>
+    `;
+
+    card.querySelector(".cr-details").textContent = req.details;
+
+    card.querySelector(".btn-approve").onclick = () => handleApproveChangeRequest(req.id);
+    card.querySelector(".btn-reject").onclick = () => handleRejectChangeRequest(req.id);
+
+    return card;
+}
+
+async function loadPendingChangeRequests() {
+    const container = document.getElementById("pending-change-requests");
+    container.replaceChildren();
+
+    try {
+        const requests = await getPendingChangeRequests();
+
+        if (!requests || requests.length === 0) {
+            container.innerHTML = "<p class='empty-text'>No pending change requests.</p>";
+            return;
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "change-requests-grid";
+
+        requests.forEach(req => grid.appendChild(renderChangeRequestCard(req)));
+        container.appendChild(grid);
+    } catch (err) {
+        container.innerHTML = `<p class="error">Failed to load requests: ${err.message}</p>`;
+    }
+}
+
+async function handleApproveChangeRequest(requestId) {
+    try {
+        await approveChangeRequest(requestId);
+        showToast("Change request approved!", "success");
+        await loadPendingChangeRequests();
+    } catch (err) {
+        showToast(`Approval failed: ${err.message}`, "error");
+    }
+}
+
+async function handleRejectChangeRequest(requestId) {
+    try {
+        await rejectChangeRequest(requestId);
+        showToast("Change request rejected!", "success");
+        await loadPendingChangeRequests();
+    } catch (err) {
+        showToast(`Rejection failed: ${err.message}`, "error");
+    }
 }
 
 function initAdminView() {
@@ -150,8 +304,6 @@ function initAdminView() {
     document.getElementById("create-listing-btn").addEventListener("click", handleCreateClassListing);
     document.getElementById("delete-listing-btn").addEventListener("click", handleDeleteClassListing);
     document.getElementById("override-btn").addEventListener("click", handleEnrolOverride);
-    document.getElementById("approve-grade-btn").addEventListener("click", handleApproveGrade);
-    document.getElementById("approve-request-btn").addEventListener("click", handleApproveChangeRequest);
 
     document.getElementById("report-enrolment-btn").addEventListener("click", () => loadReport("enrolment"));
     document.getElementById("report-workload-btn").addEventListener("click", () => loadReport("workload"));
@@ -159,4 +311,6 @@ function initAdminView() {
     document.getElementById("report-capacity-btn").addEventListener("click", () => loadReport("capacity"));
 
     loadAdminNotifications();
+    loadPendingGrades();
+    loadPendingChangeRequests();
 }
