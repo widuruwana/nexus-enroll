@@ -99,16 +99,6 @@ async function handleApproveGrade() {
     }
 }
 
-async function handleApproveChangeRequest() {
-    const requestId = document.getElementById("approve-request-id").value;
-    try {
-        await approveChangeRequest(Number(requestId));
-        alert("Change request approved!");
-    } catch (err) {
-        alert(`Approval failed: ${err.message}`);
-    }
-}
-
 async function loadReport(reportType) {
     let data;
 
@@ -220,7 +210,6 @@ function initAdminView() {
     document.getElementById("delete-listing-btn").addEventListener("click", handleDeleteClassListing);
     document.getElementById("override-btn").addEventListener("click", handleEnrolOverride);
     document.getElementById("approve-grade-btn").addEventListener("click", handleApproveGrade);
-    document.getElementById("approve-request-btn").addEventListener("click", handleApproveChangeRequest);
 
     document.getElementById("report-enrolment-btn").addEventListener("click", () => loadReport("enrolment"));
     document.getElementById("report-workload-btn").addEventListener("click", () => loadReport("workload"));
