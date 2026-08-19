@@ -5,17 +5,47 @@ async function loadRoster(classListingId) {
     const container = document.getElementById("roster-list");
     container.innerHTML = "";
 
+    if (!data.students || data.students.length === 0) {
+        container.innerHTML = "<p class='empty-text'>No students enrolled in this class listing.</p>";
+        return;
+    }
+
+    const wrap = document.createElement("div");
+    wrap.className = "data-table-wrap";
+    const table = document.createElement("table");
+    table.innerHTML = `
+        <thead>
+            <tr><th>Student</th><th>Email</th><th>Grade</th><th>Status</th><th></th></tr>
+        </thead>
+    `;
+    const tbody = document.createElement("tbody");
+
     data.students.forEach(student => {
-        const div = document.createElement("div");
         const alreadyGraded = student.grade !== null;
-        div.innerHTML = `${student.name} (${student.email})
-            <input type="text" placeholder="Grade" id="grade-input-${student.enrolment_id}"
-                value="${alreadyGraded ? student.grade : ''}" ${alreadyGraded ? 'disabled' : ''}>
-            <button onclick="handleSubmitGrade(${student.enrolment_id}, ${classListingId})"
-                ${alreadyGraded ? 'disabled' : ''}>Submit</button>
-            ${alreadyGraded ? `<span> (Grade ID: ${student.grade_id}, Status: ${student.grade_state})</span>` : ''}`;
-        container.appendChild(div);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>${student.name}</td>
+            <td>${student.email}</td>
+            <td>
+                <input type="text" placeholder="Grade" id="grade-input-${student.enrolment_id}"
+                    value="${alreadyGraded ? student.grade : ''}" ${alreadyGraded ? 'disabled' : ''}>
+            </td>
+            <td>${alreadyGraded
+                ? `<span class="badge badge-${student.grade_state.toLowerCase()}">${student.grade_state}</span> <span class="empty-text">(ID: ${student.grade_id})</span>`
+                : "<span class='empty-text'>Not graded</span>"}</td>
+            <td></td>
+        `;
+        const btn = document.createElement("button");
+        btn.textContent = "Submit";
+        btn.disabled = alreadyGraded;
+        btn.addEventListener("click", () => handleSubmitGrade(student.enrolment_id, classListingId));
+        tr.lastElementChild.appendChild(btn);
+        tbody.appendChild(tr);
     });
+
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    container.appendChild(wrap);
 }
 
 async function handleSubmitGrade(enrolmentId, classListingId) {
@@ -23,11 +53,10 @@ async function handleSubmitGrade(enrolmentId, classListingId) {
     const value = input.value;
     try {
         await submitGrade(enrolmentId, value);
-        alert("Grade submitted!");
-        input.disabled = true;
-        input.nextElementSibling.disabled = true;
+        showToast("Grade submitted!", "success");
+        await loadRoster(classListingId);
     } catch (err) {
-        alert(`Grade submission failed: ${err.message}`);
+        showToast(`Grade submission failed: ${err.message}`, "error");
     }
 }
 
@@ -44,10 +73,10 @@ async function handleSubmitBatch(classListingId) {
 
     try {
         await submitBatchGrades(classListingId, grades);
-        alert("Batch grades submitted!");
+        showToast("Batch grades submitted!", "success");
         await loadRoster(classListingId);
     } catch (err) {
-        alert(`Batch submission failed: ${err.message}`);
+        showToast(`Batch submission failed: ${err.message}`, "error");
     }
 }
 
@@ -60,9 +89,9 @@ async function handleChangeRequest() {
 
     try {
         await submitChangeRequest(Number(classListingId), "description", details);
-        alert("Change request submitted!");
+        showToast("Change request submitted!", "success");
     } catch (err) {
-        alert("Change request failed.");
+        showToast(`Change request failed: ${err.message}`, "error");
     }
 }
 
@@ -71,8 +100,14 @@ async function loadFacultyNotifications() {
     const container = document.getElementById("faculty-notifications-list");
     container.innerHTML = "";
 
+    if (!data.notifications || data.notifications.length === 0) {
+        container.innerHTML = "<p class='empty-text'>No notifications yet.</p>";
+        return;
+    }
+
     data.notifications.forEach(n => {
         const div = document.createElement("div");
+        div.className = "notification-item";
         div.textContent = n.message;
         container.appendChild(div);
     });
