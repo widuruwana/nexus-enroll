@@ -399,7 +399,7 @@ Microservices were considered seriously during the design phase. Distributing Ne
 
 \begin{figure}[H]
     \centering
-    \includesvg[width=0.85\textwidth]{docs/uml/system-architecture.drawio}
+    \includegraphics[width=0.85\textwidth]{system-architecture.png}
     \caption{3-Tier architecture of NexusEnroll, showing the presentation tier, the five domain modules and three facade modules within the business tier, and the data tier beneath.}
 \end{figure}
 
@@ -425,102 +425,118 @@ The Student, Faculty, and Admin modules are thin layers that sit above the five 
 
 \section{UML Diagrams}
 
-\subsection{Class Diagram}
+\section{UML Diagrams}
+
+\subsection{Class Diagrams}
+
+The class structure is presented as two diagrams. The first covers the core domain entities and their relationships. The second covers the internal structure of the five design patterns applied within the business logic tier.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{docs/uml/class-diagram.png}
-    \caption{Class diagram showing the core entities, their relationships, and the structure of each of the five design patterns applied within the system.}
-\end{figure}
-
-\subsection{Core Activity Diagrams}
-
-\begin{figure}[H]
-    \centering
-    \includesvg[width=0.85\textwidth]{docs/uml/activity-diagrams/course-enrolment.drawio}
-    \caption{Activity Diagram: Student Enrolment Validation Workflow}
-    \label{fig:act_enrolment}
+    \includegraphics[width=\textwidth]{class/classdiagram-core-domain.png}
+    \caption{Class diagram of the core domain entities: User and its Student, Faculty, and Admin subtypes, Program, Course, ClassListing, Enrolment, and Grade, with their attributes and relationships.}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includesvg[width=0.85\textwidth]{docs/uml/activity-diagrams/grade-approval.drawio}
-    \caption{Activity Diagram: Faculty Grade Submission and Approval Workflow}
-    \label{fig:act_grade}
+    \includegraphics[width=\textwidth]{class/classdiagram-businesslogic-designpatterns.png}
+    \caption{Class diagram of the business logic tier's design pattern structures: Factory Method (UserFactory, ConcreteUserFactory), Facade (StudentFacade), Strategy (ValidationStrategy and its three concrete checks), Observer (NotificationObserver), and State (GradeState, PendingState, SubmittedState).}
+\end{figure}
+
+\subsection{Sequence Diagram: Enrolment}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{sequence-enrol.png}
+    \caption{Sequence diagram for a student enrolling in a ClassListing, showing the Strategy pattern validation chain and the Observer pattern event publication.}
+\end{figure}
+
+\subsection{Activity Diagrams}
+
+Eleven activity diagrams cover the key business processes across all three roles. Each shows the flow from the incoming API call, through the facade layer, to the outcome returned to the caller.
+
+\subsubsection{Student Activities}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=6cm]{activity/browse-course.png}
+    \caption{Browsing the course catalogue with keyword and filter search.}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includesvg[width=0.85\textwidth]{docs/uml/activity-diagrams/course-info-change.drawio}
-    \caption{Activity Diagram: Faculty Course Info Change Request Workflow}
-    \label{fig:act_course_change}
-\end{figure}
-
-\section{Additional Activity Diagrams}
-
-\begin{figure}[H]
-    \centering
-    \includesvg[width=0.8\textwidth]{docs/uml/activity-diagrams/browse-course.drawio}
-    \caption{Activity Diagram: Browse Course Catalogue}
+    \includegraphics[width=0.45\textwidth]{activity/course-enrolment.png}
+    \caption{Enrolling in a ClassListing, including the validation outcome branch.}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includesvg[width=0.8\textwidth]{docs/uml/activity-diagrams/class-roster.drawio}
-    \caption{Activity Diagram: View Class Roster}
+    \includegraphics[height=6cm]{activity/schedule-management.png}
+    \caption{Retrieving a student's current schedule.}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=7cm]{activity/progress-tracking.png}
+    \caption{Computing and returning a student's academic progress against their program.}
+\end{figure}
+
+\subsubsection{Faculty Activities}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=6cm]{activity/class-roster.png}
+    \caption{Retrieving the class roster for a ClassListing.}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includesvg[width=0.8\textwidth]{docs/uml/activity-diagrams/create-user.drawio}
-    \caption{Activity Diagram: Administrative User Creation}
+    \includegraphics[width=0.75\textwidth]{activity/submit-grade.png}
+    \caption{Submitting a grade, or a batch of grades, with per-entry validation so one invalid entry does not block the rest.}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includesvg[width=0.8\textwidth]{docs/uml/activity-diagrams/delete-user.drawio}
-    \caption{Activity Diagram: Administrative User Deletion}
+    \includegraphics[height=5cm]{activity/course-info-change.png}
+    \caption{Submitting a course change request for administrator review.}
+\end{figure}
+
+\clearpage
+\subsubsection{Admin Activities}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=5cm]{activity/create-user.png}
+    \caption{Creating a new user account.}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includesvg[width=0.8\textwidth]{docs/uml/activity-diagrams/generate-report.drawio}
-    \caption{Activity Diagram: Administrative Report Generation}
+    \includegraphics[height=5cm]{activity/delete-user.png}
+    \caption{Deactivating a user account.}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includesvg[width=0.8\textwidth]{docs/uml/activity-diagrams/progress-tracking.drawio}
-    \caption{Activity Diagram: Student Academic Progress Tracking}
+    \includegraphics[width=0.55\textwidth]{activity/grade-approval.png}
+    \caption{Reviewing a pending grade or change request, branching into an Approved or Rejected outcome.}
+    \label{fig:gradeapproval}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includesvg[width=0.8\textwidth]{docs/uml/activity-diagrams/schedule-management.drawio}
-    \caption{Activity Diagram: Schedule Management}
+    \includegraphics[height=6cm]{activity/generate-report.png}
+    \caption{Generating one of the four administrator reports.}
 \end{figure}
+
+\subsection{State Diagram: Grade and Course Change Request Lifecycle}
 
 \begin{figure}[H]
     \centering
-    \includesvg[width=0.8\textwidth]{docs/uml/activity-diagrams/submit-grade.drawio}
-    \caption{Activity Diagram: Faculty Grade Entry}
-\end{figure}
-
-\subsection{Activity Diagram: Enrolment Validation}
-
-\begin{figure}[H]
-    \centering
-    \includesvg[width=0.9\textwidth]{docs/uml/activity-diagrams/course-enrolment.drawio}
-    \caption{Activity diagram for the enrolment validation flow, from the initial request through prerequisite, time conflict, and capacity checks to a confirmed or waitlisted outcome.}
-    \label{fig:activity_course_enrolment}
-\end{figure}
-
-\subsection{State Diagram: Grade Lifecycle}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.75\textwidth]{docs/uml/state-grade.png}
-    \caption{State diagram for the grade lifecycle, from submission in the Pending state through approval into the terminal Submitted state.}
+    \includegraphics[width=0.9\textwidth]{state-grade.png}
+    \caption{State diagrams for the Grade lifecycle (Pending to Submitted) and the Course Change Request lifecycle (Pending to Approved or Rejected). The diagram's right hand state machine is labelled Submitted for consistency with the Grade diagram beside it; in the implementation and throughout this report the equivalent Course Change Request state is named Approved, with Rejected as the second terminal outcome shown separately in Figure~\ref{fig:gradeapproval}.}
 \end{figure}
 
 \section{Design Patterns}
