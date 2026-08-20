@@ -1,8 +1,0 @@
-def get_pending_grades():
-    return fetch_pending_grades()
-
-def get_pending_change_requests():
-    return fetch_pending_change_requests()
-
-def reject_change_request(request_id):
-    return deny_change_request(request_id)
